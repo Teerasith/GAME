@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ตะลุยด่านความรู้ ป.4 - 6 วิชา</title>
+  <title>ตะลุยด่านความรู้ ป.4</title>
+
+  <!-- ตั้งค่าไอคอนแอปและโหมดเต็มจอบน iPad / iPhone -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ตะลุยด่าน ป.4" />
+
   <style>
     :root {
       --bg-top: #fef9c3;
@@ -42,7 +50,6 @@
       overflow-x: hidden;
     }
 
-    /* ลวดลายจุดน่ารักบนพื้นหลัง */
     body::before {
       content: "";
       position: fixed;
@@ -172,7 +179,6 @@
       z-index: 1;
     }
 
-    /* Header สไตล์ป้ายเกมน่ารักสดใส */
     header {
       background: var(--surface);
       border-radius: var(--radius);
@@ -247,7 +253,6 @@
       box-shadow: 0 1px 0 #cbd5e1;
     }
 
-    /* แบนเนอร์ปลุกพลังความกระตือรือร้น */
     .quest-banner {
       background: linear-gradient(90deg, #ffedd5, #fef9c3);
       border: 3px dashed #fb923c;
@@ -280,7 +285,6 @@
       box-shadow: 0 3px 0 #c2410c;
     }
 
-    /* Grid การ์ด 6 วิชาสไตล์ปุ่ม 3D เด้งดึ๋ง */
     .subject-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
@@ -359,7 +363,6 @@
       background: rgba(255, 255, 255, 0.85);
     }
 
-    /* สีการ์ดแต่ละวิชา (น่ารัก สดใส มีมิติ 3D) */
     .theme-math {
       background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
       border: 3px solid #fb923c;
@@ -408,9 +411,6 @@
     .theme-hist .card-title, .theme-hist .play-tag { color: #a16207; }
     .theme-hist:active { box-shadow: 0 2px 0 #ca8a04; }
 
-    /* ==========================================
-       Quiz Screen (หน้าทำข้อสอบสุดตื่นเต้น)
-       ========================================== */
     .hidden { display: none !important; }
 
     .quiz-box {
@@ -590,7 +590,6 @@
     .option-btn.correct .opt-prefix { background: var(--success); border-color: var(--success-shadow); color: white; }
     .option-btn.wrong .opt-prefix { background: var(--danger); border-color: var(--danger-shadow); color: white; }
 
-    /* Feedback Banner */
     .feedback-box {
       margin-top: 22px;
       padding: 18px 20px;
@@ -642,7 +641,6 @@
       box-shadow: 0 2px 0 #c2410c;
     }
 
-    /* Result Screen */
     .result-box {
       background: var(--surface);
       border-radius: var(--radius);
@@ -766,7 +764,6 @@
       </div>
     </header>
 
-    <!-- หน้าเลือกด่าน -->
     <main id="homeScreen">
       <div class="quest-banner">
         <div class="quest-text">
@@ -778,7 +775,6 @@
       <div class="subject-grid" id="subjectGrid"></div>
     </main>
 
-    <!-- หน้าทำข้อสอบ -->
     <section id="quizScreen" class="quiz-box hidden">
       <div class="quiz-top">
         <button class="btn-back" onclick="goHome()">← กลับหน้าหลัก</button>
@@ -804,7 +800,6 @@
       </div>
     </section>
 
-    <!-- หน้าสรุปผล -->
     <section id="resultScreen" class="result-box hidden">
       <div class="result-emoji" id="resultEmoji">🏆</div>
       <h2 class="result-title" id="resultTitle">เก่งมาก!</h2>
@@ -819,9 +814,6 @@
   <footer>🌈 คลังเกมฝึกทักษะ ป.4 ครบ 6 วิชา • สนุกกับการเรียนรู้บน iPad</footer>
 
   <script>
-    // ==========================================
-    // แอนิเมชันโหลดเข้าแอป 1% - 100% (รวมเวลา 5 วินาที)
-    // ==========================================
     function runSplashAnimation() {
       const splash = document.getElementById('splashScreen');
       const fill = document.getElementById('loaderFill');
@@ -860,9 +852,6 @@
       requestAnimationFrame(updateLoader);
     }
 
-    // ==========================================
-    // คลังข้อมูลคำถาม 6 วิชา
-    // ==========================================
     const GAME_DATA = [
       {
         id: "math",
