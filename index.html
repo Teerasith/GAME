@@ -346,8 +346,8 @@ function submitStage(subId, idx) {
   });
 saved[subId + '_' + idx] = score;
 localStorage.setItem('p4_stars', JSON.stringify(saved));
-updateTotalStars();
-document.getElementById('res-msg').innerText = '🎉 ยอดเยี่ยม! น้องนับตังค์ได้ ' + score + ' / ' + st.questions.length + ' ดาว!';
+  updateTotalStars();
+  document.getElementById('res-msg').innerText = '🎉 ยอดเยี่ยม! น้องนับตังค์ได้ ' + score + ' / ' + st.questions.length + ' ดาว!';
 }
 function resetAll() {
 if (confirm('ต้องการล้างคะแนนดาวทั้งหมดใช่ไหมครับ?')) {
