@@ -1,362 +1,1352 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ตะลุยด่านความรู้ ป.4</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<link rel="apple-touch-icon" href="icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<style>
-* {
-  box-sizing: border-box;
-  font-family: 'Noto Sans Thai', sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #f0f9ff url('bg.jpg') center/cover fixed;
-  color: #1e293b;
-  padding: 16px;
-}
-.wrap {
-  max-width: 960px;
-  margin: 0 auto;
-}
-.top-box {
-  background: rgba(255, 255, 255, 0.94);
-  border-radius: 20px;
-  padding: 16px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-  margin-bottom: 14px;
-}
-h1 {
-  margin: 0 0 6px 0;
-  font-size: 1.35rem;
-  color: #1e3a8a;
-}
-.badge-name {
-  display: inline-block;
-  background: #fef3c7;
-  color: #b45309;
-  padding: 4px 12px;
-  border-radius: 99px;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-.top-right {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.star-pill {
-  background: #fde047;
-  color: #854d0e;
-  padding: 8px 16px;
-  border-radius: 99px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  box-shadow: 0 2px 6px rgba(234, 179, 8, 0.3);
-}
-.btn-reset {
-  background: #f1f5f9;
-  border: 1.5px solid #cbd5e1;
-  color: #475569;
-  padding: 8px 14px;
-  border-radius: 99px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.mission {
-  background: rgba(255, 251, 235, 0.95);
-  border: 2px dashed #fb923c;
-  border-radius: 16px;
-  padding: 12px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 18px;
-  font-weight: 600;
-  color: #9a3412;
-}
-.btn-go {
-  background: #f97316;
-  color: #fff;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 99px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
-}
-.card {
-  border-radius: 20px;
-  padding: 18px;
-  border: 3px solid;
-  cursor: pointer;
-  transition: transform 0.2s;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
-}
-.card:hover {
-  transform: translateY(-4px);
-}
-.c-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
-}
-.c-ico {
-  width: 48px;
-  height: 48px;
-  background: #fff;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-}
-.c-play {
-  background: #fff;
-  padding: 4px 10px;
-  border-radius: 99px;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-.c-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin: 0 0 4px 0;
-}
-.c-desc {
-  font-size: 0.85rem;
-  color: #475569;
-  margin: 0 0 14px 0;
-  min-height: 38px;
-}
-.c-foot {
-  background: rgba(255, 255, 255, 0.85);
-  padding: 8px 12px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-.stage-card {
-  background: rgba(255, 255, 255, 0.96);
-  border-radius: 16px;
-  padding: 16px 20px;
-  margin-bottom: 12px;
-  border: 2px solid #e2e8f0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-}
-.q-box {
-  background: rgba(255, 255, 255, 0.97);
-  border-radius: 18px;
-  padding: 18px;
-  margin-bottom: 14px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-}
-.opt {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 11px 14px;
-  margin-top: 8px;
-  border: 2px solid #e2e8f0;
-  border-radius: 12px;
-  background: #f8fafc;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.opt.sel { background: #e0f2fe; border-color: #0284c7; }
-.opt.ok { background: #dcfce7; border-color: #22c55e; color: #15803d; }
-.opt.no { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
-.btn-back {
-  background: #334155;
-  color: #fff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 10px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.btn-submit {
-  width: 100%;
-  background: #16a34a;
-  color: #fff;
-  border: none;
-  padding: 14px;
-  border-radius: 14px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ตะลุยด่านความรู้ ป.4</title>
+
+  <!-- ตั้งค่าไอคอนแอปและโหมดเต็มจอบน iPad / iPhone -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ตะลุยด่าน ป.4" />
+
+  <style>
+    :root {
+      --bg-top: #fef9c3;
+      --bg-mid: #e0f2fe;
+      --bg-bot: #fce7f3;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #3b82f6;
+      --primary-shadow: #1d4ed8;
+      --accent: #f97316;
+      --accent-shadow: #c2410c;
+      --success: #10b981;
+      --success-shadow: #047857;
+      --danger: #ef4444;
+      --danger-shadow: #b91c1c;
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Sukhumvit Set', 'Thonburi', 'Leelawadee UI', 'Sarabun', 'Tahoma', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(59, 130, 246, 0.14) 2px, transparent 2px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ==========================================
+       Splash Screen (หน้าโหลดเข้าแอป 1% - 100% นาน 5 วินาที)
+       ========================================== */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #2563eb;
+      background-image: 
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.72)),
+        url('bg.jpg'),
+        radial-gradient(circle at top right, #fde047, #38bdf8 45%, #3b82f6 100%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 40px 24px 55px;
+      color: #ffffff;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #splashScreen.fade-out {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .splash-content {
+      width: 100%;
+      max-width: 470px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1e293b;
+      padding: 28px 26px;
+      border-radius: 32px;
+      border: 4px solid #fde047;
+      box-shadow: 0 18px 0 rgba(234, 179, 8, 0.55), 0 24px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .splash-badge {
+      font-size: 3.8rem;
+      margin-bottom: 4px;
+      display: inline-block;
+      animation: rocketFloat 1.1s infinite ease-in-out;
+    }
+
+    .splash-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: #1d4ed8;
+    }
+
+    .splash-subtitle {
+      display: inline-block;
+      background: #fef08a;
+      color: #a16207;
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0 0 20px;
+      border: 2px solid #facc15;
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 20px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 3px;
+      margin-bottom: 10px;
+      border: 2px solid #cbd5e1;
+    }
+
+    .loader-fill {
+      height: 100%;
+      width: 1%;
+      background: linear-gradient(90deg, #f97316, #facc15, #10b981);
+      border-radius: 999px;
+      transition: width 0.05s linear;
+    }
+
+    .loader-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    #loaderPercent {
+      color: #ea580c;
+      font-size: 1.05rem;
+    }
+
+    @keyframes rocketFloat {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+
+    /* ==========================================
+       Main App Layout
+       ========================================== */
+    .container {
+      width: 100%;
+      max-width: 860px;
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      border: 3px solid #bfdbfe;
+      box-shadow: 0 7px 0 #93c5fd, 0 14px 25px rgba(30, 58, 138, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-group p {
+      margin: 6px 0 0;
+      display: inline-block;
+      background: #ffedd5;
+      color: #c2410c;
+      padding: 3px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border: 2px solid #fed7aa;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .star-badge {
+      background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+      color: #92400e;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 0 #d97706;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-reset {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 4px 0 #cbd5e1;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-reset:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .quest-banner {
+      background: linear-gradient(90deg, #ffedd5, #fef9c3);
+      border: 3px dashed #fb923c;
+      border-radius: 22px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quest-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #9a3412;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quest-pill {
+      background: #f97316;
+      color: white;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #c2410c;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 20px;
+    }
+
+    .subject-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .subject-card:active {
+      transform: translateY(5px);
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .card-icon {
+      font-size: 2.7rem;
+      background: rgba(255, 255, 255, 0.85);
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .play-tag {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .card-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      margin: 0 0 18px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .theme-math {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+      border: 3px solid #fb923c;
+      box-shadow: 0 7px 0 #ea580c;
+    }
+    .theme-math .card-title, .theme-math .play-tag { color: #c2410c; }
+    .theme-math:active { box-shadow: 0 2px 0 #ea580c; }
+
+    .theme-sci {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border: 3px solid #60a5fa;
+      box-shadow: 0 7px 0 #2563eb;
+    }
+    .theme-sci .card-title, .theme-sci .play-tag { color: #1d4ed8; }
+    .theme-sci:active { box-shadow: 0 2px 0 #2563eb; }
+
+    .theme-thai {
+      background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
+      border: 3px solid #f472b6;
+      box-shadow: 0 7px 0 #db2777;
+    }
+    .theme-thai .card-title, .theme-thai .play-tag { color: #be185d; }
+    .theme-thai:active { box-shadow: 0 2px 0 #db2777; }
+
+    .theme-social {
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 3px solid #4ade80;
+      box-shadow: 0 7px 0 #16a34a;
+    }
+    .theme-social .card-title, .theme-social .play-tag { color: #15803d; }
+    .theme-social:active { box-shadow: 0 2px 0 #16a34a; }
+
+    .theme-eng {
+      background: linear-gradient(180deg, #f5f3ff 0%, #ede9fe 100%);
+      border: 3px solid #a78bfa;
+      box-shadow: 0 7px 0 #7c3aed;
+    }
+    .theme-eng .card-title, .theme-eng .play-tag { color: #6d28d9; }
+    .theme-eng:active { box-shadow: 0 2px 0 #7c3aed; }
+
+    .theme-hist {
+      background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
+      border: 3px solid #facc15;
+      box-shadow: 0 7px 0 #ca8a04;
+    }
+    .theme-hist .card-title, .theme-hist .play-tag { color: #a16207; }
+    .theme-hist:active { box-shadow: 0 2px 0 #ca8a04; }
+
+    .hidden { display: none !important; }
+
+    .quiz-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 3px solid #bfdbfe;
+      box-shadow: 0 8px 0 #93c5fd, 0 16px 30px rgba(15, 23, 42, 0.08);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 4px 0 #cbd5e1;
+      padding: 9px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-back:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .quiz-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .combo-badge {
+      background: #ffedd5;
+      color: #ea580c;
+      border: 2px solid #fdba74;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      animation: popIn 0.25s ease;
+    }
+
+    .progress-text {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 2px solid #bfdbfe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      padding: 2px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #3b82f6, #8b5cf6);
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .question-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.55;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    @media (min-width: 600px) {
+      .options-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 5px 0 #cbd5e1;
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #60a5fa;
+      background: #eff6ff;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #93c5fd;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #93c5fd;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: #d1fae5;
+      border-color: var(--success);
+      box-shadow: 0 5px 0 var(--success-shadow);
+      color: #065f46;
+      animation: popIn 0.3s ease;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      box-shadow: 0 5px 0 var(--danger-shadow);
+      color: #991b1b;
+      animation: shake 0.35s ease;
+    }
+
+    .opt-prefix {
+      background: #eff6ff;
+      color: #2563eb;
+      border: 2px solid #93c5fd;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .opt-prefix { background: var(--success); border-color: var(--success-shadow); color: white; }
+    .option-btn.wrong .opt-prefix { background: var(--danger); border-color: var(--danger-shadow); color: white; }
+
+    .feedback-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      animation: popIn 0.25s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: #ecfdf5;
+      border: 3px solid #34d399;
+      color: #065f46;
+    }
+
+    .feedback-box.is-wrong {
+      background: #fef2f2;
+      border: 3px solid #f87171;
+      color: #991b1b;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin: 0 0 6px;
+    }
+
+    .feedback-desc {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .btn-next {
+      width: 100%;
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+      color: white;
+      border: 3px solid #ea580c;
+      box-shadow: 0 6px 0 #c2410c;
+      padding: 15px;
+      border-radius: 16px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-next:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #c2410c;
+    }
+
+    .result-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      border: 4px solid #fde047;
+      box-shadow: 0 9px 0 #eab308, 0 18px 35px rgba(15, 23, 42, 0.1);
+      text-align: center;
+      animation: popIn 0.35s ease;
+    }
+
+    .result-emoji {
+      font-size: 4.5rem;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: rocketFloat 1.2s infinite ease-in-out;
+    }
+
+    .result-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 0 0 8px;
+    }
+
+    .result-score {
+      display: inline-block;
+      background: #eff6ff;
+      border: 2px solid #93c5fd;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 26px;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 14px 28px;
+      border-radius: 16px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+      border: 3px solid #2563eb;
+      box-shadow: 0 5px 0 #1d4ed8;
+    }
+    .btn-primary:active { transform: translateY(4px); box-shadow: 0 1px 0 #1d4ed8; }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 5px 0 #94a3b8;
+    }
+    .btn-secondary:active { transform: translateY(4px); box-shadow: 0 1px 0 #94a3b8; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #475569;
+      font-size: 0.9rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      70% { transform: scale(1.02); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top-box">
-    <div>
-      <h1>🎮 ตะลุยด่านความรู้ ป.4</h1>
-      <span class="badge-name">☀️ เฉพาะน้องนับตังค์ ป.4</span>
-    </div>
-    <div class="top-right">
-      <div class="star-pill" id="total-stars">⭐ 0 ดาว</div>
-      <button class="btn-reset" onclick="resetAll()">รีเซ็ตคะแนน</button>
+
+  <!-- หน้าจอโหลดเข้าแอป (Splash Screen 1% - 100% หน่วง 5 วินาที) -->
+  <div id="splashScreen">
+    <div class="splash-content">
+      <div class="splash-badge">🚀</div>
+      <h1 class="splash-title">ตะลุยด่านความรู้ ป.4</h1>
+      <div class="splash-subtitle">✨ เฉพาะน้องนับตังค์ ป.4 ✨</div>
+      <div class="loader-track">
+        <div class="loader-fill" id="loaderFill"></div>
+      </div>
+      <div class="loader-status">
+        <span id="loaderMessage">กำลังปลุกพลังสมอง...</span>
+        <span id="loaderPercent">1%</span>
+      </div>
     </div>
   </div>
 
-  <div class="mission">
-    <span>🔥 ภารกิจวันนี้: เลือกด่านที่ชอบแล้วพิชิตดาวให้เต็มทุกวิชา!</span>
-    <button class="btn-go" onclick="renderHome()">พร้อมลุย!</button>
+  <!-- หน้าจอเนื้อหาเกมหลัก -->
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>🎮 ตะลุยด่านความรู้ ป.4</h1>
+        <p>🌟 เฉพาะน้องนับตังค์ ป.4</p>
+      </div>
+      <div class="stats-bar">
+        <div class="star-badge">⭐ <span id="totalStars">0</span> ดาว</div>
+        <button class="btn-reset" onclick="resetProgress()">รีเซ็ตคะแนน</button>
+      </div>
+    </header>
+
+    <main id="homeScreen">
+      <div class="quest-banner">
+        <div class="quest-text">
+          <span>🔥</span>
+          <span>ภารกิจวันนี้: เลือกด่านที่ชอบแล้วพิชิตดาวให้เต็มทุกวิชา!</span>
+        </div>
+        <span class="quest-pill">พร้อมลุย!</span>
+      </div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </main>
+
+    <section id="quizScreen" class="quiz-box hidden">
+      <div class="quiz-top">
+        <button class="btn-back" onclick="goHome()">← กลับหน้าหลัก</button>
+        <div class="quiz-badges">
+          <div class="combo-badge hidden" id="comboBadge">🔥 ตอบถูกติดกัน 2 ข้อ!</div>
+          <div class="progress-text" id="progressText">ข้อที่ 1 / 12</div>
+        </div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-text" id="questionText">คำถาม...</div>
+      </div>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div id="feedbackBox" class="feedback-box hidden">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div class="feedback-desc" id="feedbackDesc"></div>
+        <button class="btn-next" id="nextBtn" onclick="nextQuestion()">ข้อถัดไป ➔</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="result-box hidden">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <h2 class="result-title" id="resultTitle">เก่งมาก!</h2>
+      <div class="result-score" id="resultScore">ได้คะแนน 10 / 12</div>
+      <div class="result-actions">
+        <button class="btn-action btn-primary" onclick="restartSubject()">🔄 เล่นวิชานี้อีกครั้ง</button>
+        <button class="btn-action btn-secondary" onclick="goHome()">🗺️ เลือกวิชาอื่น</button>
+      </div>
+    </section>
   </div>
 
-  <div id="app"></div>
-</div>
+  <footer>🌈 คลังเกมฝึกทักษะ ป.4 ครบ 6 วิชา • สนุกกับการเรียนรู้บน iPad</footer>
 
-<script src="quiz_data.js"></script>
-<script>
-const SUBJECTS = [
-  { id: 'math', name: 'คณิตศาสตร์', ico: '🔢', bg: '#fff7ed', bd: '#f97316', tx: '#c2410c' },
-  { id: 'sci', name: 'วิทยาศาสตร์', ico: '🔬', bg: '#ecfeff', bd: '#06b6d4', tx: '#0e7490' },
-  { id: 'thai', name: 'ภาษาไทย', ico: '📚', bg: '#fdf2f8', bd: '#ec4899', tx: '#be185d' },
-  { id: 'soc', name: 'สังคมศึกษาฯ', ico: '🌍', bg: '#ecfdf5', bd: '#10b981', tx: '#047857' },
-  { id: 'eng', name: 'ภาษาอังกฤษ', ico: '🔤', bg: '#f5f3ff', bd: '#8b5cf6', tx: '#6d28d9' },
-  { id: 'hist', name: 'ประวัติศาสตร์', ico: '🏛️', bg: '#fefce8', bd: '#eab308', tx: '#a16207' }
-];
+  <script>
+    function runSplashAnimation() {
+      const splash = document.getElementById('splashScreen');
+      const fill = document.getElementById('loaderFill');
+      const percentText = document.getElementById('loaderPercent');
+      const msgText = document.getElementById('loaderMessage');
 
-let saved = JSON.parse(localStorage.getItem('p4_stars')) || {};
+      const duration = 5000;
+      const startTime = performance.now();
 
-function getStages(subId) {
-  if (typeof quizData !== 'undefined' && quizData[subId]) return quizData[subId];
-  if (subId === 'math' && typeof mathQuizzes !== 'undefined') return mathQuizzes;
-  return [];
-}
+      function updateLoader(now) {
+        const elapsed = now - startTime;
+        const rawProgress = Math.min(elapsed / duration, 1);
+        const percent = Math.max(1, Math.floor(rawProgress * 100));
 
-function updateTotalStars() {
-  let sum = 0;
-  Object.values(saved).forEach(v => sum += v);
-  document.getElementById('total-stars').innerText = '⭐ ' + sum + ' ดาว';
-}
+        fill.style.width = percent + '%';
+        percentText.textContent = percent + '%';
 
-function renderHome() {
-  updateTotalStars();
-  let html = '<div class="grid">';
-  SUBJECTS.forEach(s => {
-    const stages = getStages(s.id);
-    let totalQ = 0, earned = 0;
-    stages.forEach((st, idx) => {
-      totalQ += st.questions.length;
-      earned += (saved[s.id + '_' + idx] || 0);
-    });
-    const desc = stages.length > 0 ? stages[0].title : 'รอเพิ่มชุดข้อสอบ';
-    html += '<div class="card" style="background:' + s.bg + ';border-color:' + s.bd + '" onclick="openSubj(\'' + s.id + '\')">' +
-      '<div class="c-head"><div class="c-ico">' + s.ico + '</div><span class="c-play" style="color:' + s.tx + '">▶ กดเพื่อลุย</span></div>' +
-      '<h2 class="c-title" style="color:' + s.tx + '">' + s.name + '</h2>' +
-      '<p class="c-desc">' + desc + '</p>' +
-      '<div class="c-foot"><span>จำนวน ' + totalQ + ' ข้อ</span><span>⭐ ' + earned + ' / ' + totalQ + '</span></div>' +
-      '</div>';
-  });
-  document.getElementById('app').innerHTML = html + '</div>';
-}
+        if (percent >= 100) {
+          msgText.textContent = '🎉 พร้อมตะลุยด่านแล้ว!';
+          setTimeout(() => {
+            splash.classList.add('fade-out');
+            setTimeout(() => {
+              splash.style.display = 'none';
+            }, 600);
+          }, 300);
+        } else {
+          if (percent > 75) {
+            msgText.textContent = '⭐ เตรียมดาวรางวัลครบ 6 วิชา...';
+          } else if (percent > 40) {
+            msgText.textContent = '📚 กำลังจัดเตรียมด่านท้าทาย...';
+          }
+          requestAnimationFrame(updateLoader);
+        }
+      }
 
-function openSubj(subId) {
-  const s = SUBJECTS.find(x => x.id === subId);
-  const stages = getStages(subId);
-  let html = '<div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">' +
-    '<button class="btn-back" onclick="renderHome()">◀ กลับหน้าหลัก 6 วิชา</button>' +
-    '<h2 style="margin:0;color:' + s.tx + '">' + s.ico + ' ' + s.name + ' (' + stages.length + ' ด่าน)</h2></div>';
-
-  if (stages.length === 0) {
-    html += '<div class="stage-card">ยังไม่มีข้อมูลข้อสอบในวิชานี้</div>';
-  } else {
-    stages.forEach((st, idx) => {
-      const sc = saved[subId + '_' + idx] || 0;
-      html += '<div class="stage-card" onclick="playStage(\'' + subId + '\',' + idx + ')">' +
-        '<div><strong style="font-size:1.05rem;color:' + s.tx + '">ด่านที่ ' + (idx + 1) + ': ' + st.title + '</strong>' +
-        '<div style="font-size:0.85rem;color:#64748b">จำนวน ' + st.questions.length + ' ข้อ • ได้แล้ว ⭐ ' + sc + '/' + st.questions.length + '</div></div>' +
-        '<button class="btn-go">เข้าด่าน ▶</button></div>';
-    });
-  }
-  document.getElementById('app').innerHTML = html;
-}
-
-function playStage(subId, idx) {
-  const st = getStages(subId)[idx];
-  const labels = ['ก. ', 'ข. ', 'ค. ', 'ง. '];
-  window.picks = new Array(st.questions.length).fill(-1);
-
-  let html = '<div style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">' +
-    '<button class="btn-back" onclick="openSubj(\'' + subId + '\')">◀ กลับเลือกด่าน</button>' +
-    '<strong>' + st.title + '</strong></div>';
-
-  st.questions.forEach((item, qi) => {
-    html += '<div class="q-box"><div><strong>' + (qi + 1) + '. ' + item.q + '</strong></div>';
-    item.c.forEach((ch, ci) => {
-      html += '<button class="opt" id="o-' + qi + '-' + ci + '" onclick="pick(' + qi + ',' + ci + ')">' + labels[ci] + ch + '</button>';
-    });
-    html += '</div>';
-  });
-
-  html += '<button class="btn-submit" onclick="submitStage(\'' + subId + '\',' + idx + ')">ส่งคำตอบและรับดาว ⭐</button>' +
-    '<div id="res-msg" style="text-align:center;font-size:1.2rem;font-weight:700;margin-top:14px"></div>';
-  document.getElementById('app').innerHTML = html;
-}
-
-function pick(qi, ci) {
-  window.picks[qi] = ci;
-  for (let i = 0; i < 4; i++) {
-    const el = document.getElementById('o-' + qi + '-' + i);
-    el.className = i === ci ? 'opt sel' : 'opt';
-  }
-}
-
-function submitStage(subId, idx) {
-  const st = getStages(subId)[idx];
-  let score = 0;
-  st.questions.forEach((item, qi) => {
-    const u = window.picks[qi];
-    for (let i = 0; i < 4; i++) {
-      const el = document.getElementById('o-' + qi + '-' + i);
-      el.disabled = true;
-      if (i === item.a) el.className = 'opt ok';
-      else if (i === u) el.className = 'opt no';
+      requestAnimationFrame(updateLoader);
     }
-    if (u === item.a) score++;
-  });
-saved[subId + '_' + idx] = score;
-localStorage.setItem('p4_stars', JSON.stringify(saved));
-  updateTotalStars();
-  document.getElementById('res-msg').innerText = '🎉 ยอดเยี่ยม! น้องนับตังค์ได้ ' + score + ' / ' + st.questions.length + ' ดาว!';
-}
-function resetAll() {
-if (confirm('ต้องการล้างคะแนนดาวทั้งหมดใช่ไหมครับ?')) {
-saved = {};
-localStorage.removeItem('p4_stars');
-renderHome();
-}
-}
-renderHome();
+
+    const GAME_DATA = [
+      {
+        id: "math",
+        name: "คณิตศาสตร์",
+        icon: "🔢",
+        theme: "theme-math",
+        desc: "จำนวนนับที่มากกว่า 100,000 (ชุดที่ 1)",
+        questions: [
+          {
+            question: "จำนวน 125,406 เขียนเป็นตัวเลขไทยตรงกับข้อใด",
+            options: ["๑๒๕,๔๐๖", "๑๒๕,๔๖๐", "๑๒๕,๖๐๔", "๑๕๒,๔๐๖"],
+            answerIndex: 0,
+            explanation: "แทนตัวเลขฮินดูอารบิกแต่ละตัวด้วยตัวเลขไทยในตำแหน่งเดิม (1→๑, 2→๒, 5→๕, 4→๔, 0→๐, 6→๖)"
+          },
+          {
+            question: "จำนวน 308,715 อ่านว่าอย่างไร",
+            options: [
+              "สามแสนแปดหมื่นเจ็ดพันหนึ่งร้อยห้าสิบ",
+              "สามแสนแปดพันเจ็ดร้อยสิบห้า",
+              "สามแสนแปดพันเจ็ดร้อยห้าสิบ",
+              "สามแสนแปดหมื่นเจ็ดร้อยสิบห้า"
+            ],
+            answerIndex: 1,
+            explanation: "3 อยู่หลักแสน, 0 หลักหมื่นไม่ต้องอ่าน, 8 อยู่หลักพัน (แปดพัน), 7 หลักร้อย และ 15 อ่านว่า สิบห้า"
+          },
+          {
+            question: "เขียน ๔๗๐,๐๓๒ เป็นตัวเลขฮินดูอารบิกได้ตรงกับข้อใด",
+            options: ["47,032", "470,320", "470,032", "407,032"],
+            answerIndex: 2,
+            explanation: "เปลี่ยนตัวเลขไทยเป็นฮินดูอารบิกทีละหลักโดยคงตำแหน่งเลข 0 ไว้เหมือนเดิม"
+          },
+          {
+            question: "เขียน 605,109 เป็นตัวเลขไทยได้ตรงกับข้อใด",
+            options: ["๖๕,๑๐๙", "๖๐๕,๑๙๐", "๖๕๐,๑๐๙", "๖๐๕,๑๐๙"],
+            answerIndex: 3,
+            explanation: "คงตำแหน่งเลข 0 ในหลักหมื่นและหลักสิบไว้ แล้วเปลี่ยนเป็นตัวเลขไทยทีละตัว"
+          },
+          {
+            question: "จำนวน 781,250 เขียนเป็นตัวหนังสือได้ตรงกับข้อใด",
+            options: [
+              "เจ็ดแสนแปดหมื่นหนึ่งพันสองร้อยห้าสิบ",
+              "เจ็ดแสนแปดหมื่นเอ็ดพันสองร้อยห้าสิบ",
+              "เจ็ดแสนแปดพันหนึ่งร้อยยี่สิบห้า",
+              "เจ็ดแสนแปดหมื่นหนึ่งร้อยยี่สิบห้า"
+            ],
+            answerIndex: 0,
+            explanation: "อ่านเรียงจากหลักที่มีค่ามากที่สุดไปหลักหน่วย (หนึ่งพัน ไม่ใช่ เอ็ดพัน)"
+          },
+          {
+            question: "“เก้าแสนสี่ร้อยแปด” เขียนเป็นตัวเลขฮินดูอารบิกได้ตรงกับข้อใด",
+            options: ["900,480", "900,408", "904,008", "90,408"],
+            answerIndex: 1,
+            explanation: "เก้าแสน (900,000) + สี่ร้อย (400) + แปด (8) หลักที่ไม่ได้กล่าวถึงให้เติม 0"
+          },
+          {
+            question: "“หนึ่งล้านสองหมื่นห้าพันสามร้อยสี่สิบ” เขียนเป็นตัวเลขไทยได้ตรงกับข้อใด",
+            options: ["๑,๒๕๐,๓๔๐", "๑,๐๒๕,๓๐๔", "๑,๐๒๕,๓๔๐", "๑,๒๐๕,๓๔๐"],
+            answerIndex: 2,
+            explanation: "1,000,000 + 20,000 + 5,000 + 300 + 40 = 1,025,340 (อย่าลืมเติม 0 ในหลักแสนและหลักหน่วย)"
+          },
+          {
+            question: "จำนวน ๒,๓๐๔,๕๐๖ เขียนเป็นตัวหนังสือได้ตรงกับข้อใด",
+            options: [
+              "สองล้านสามแสนสี่หมื่นห้าร้อยหก",
+              "สองล้านสามหมื่นสี่พันห้าร้อยหก",
+              "สองล้านสามแสนสี่พันห้าสิบหก",
+              "สองล้านสามแสนสี่พันห้าร้อยหก"
+            ],
+            answerIndex: 3,
+            explanation: "2 หลักล้าน, 3 หลักแสน, 4 หลักพัน, 5 หลักร้อย, 6 หลักหน่วย (หลักหมื่นและหลักสิบเป็น 0 ไม่ต้องอ่าน)"
+          },
+          {
+            question: "“สามล้านหกแสนเจ็ดหมื่นแปดพันเก้าร้อยยี่สิบเอ็ด” เขียนเป็นตัวเลขฮินดูอารบิกได้อย่างไร",
+            options: ["3,678,921", "3,687,921", "3,678,912", "3,768,921"],
+            answerIndex: 0,
+            explanation: "คำว่า “ยี่สิบเอ็ด” หมายถึง 21 และหลักอื่น ๆ เรียงตามค่าประจำหลักได้ 3,678,921"
+          },
+          {
+            question: "“สามล้านหกแสนเจ็ดหมื่นแปดพันเก้าร้อยยี่สิบเอ็ด” เขียนเป็นตัวเลขไทยได้อย่างไร",
+            options: ["๓,๖๗๘,๙๑๒", "๓,๖๗๘,๙๒๑", "๓,๖๘๗,๙๒๑", "๓,๖๗๘,๒๙๑"],
+            answerIndex: 1,
+            explanation: "แปลงจาก 3,678,921 เป็นตัวเลขไทยทีละหลักโดยไม่สลับตำแหน่ง"
+          },
+          {
+            question: "จำนวน 4,050,607 เขียนเป็นตัวเลขไทยได้ตรงกับข้อใด",
+            options: ["๔,๕๐๐,๖๐๗", "๔,๐๕๐,๖๗๐", "๔,๐๕๐,๖๐๗", "๔,๕๐,๖๐๗"],
+            answerIndex: 2,
+            explanation: "คงตำแหน่งเลข 0 ในหลักแสน หลักพัน และหลักสิบไว้ครบถ้วน"
+          },
+          {
+            question: "จำนวน 4,050,607 เขียนเป็นตัวหนังสือได้ตรงกับข้อใด",
+            options: [
+              "สี่ล้านห้าแสนหกร้อยเจ็ด",
+              "สี่ล้านห้าหมื่นหกพันเจ็ด",
+              "สี่ล้านห้าหมื่นหกร้อยเจ็ดสิบ",
+              "สี่ล้านห้าหมื่นหกร้อยเจ็ด"
+            ],
+            answerIndex: 3,
+            explanation: "4,000,000 + 50,000 + 600 + 7 อ่านว่า สี่ล้านห้าหมื่นหกร้อยเจ็ด"
+          }
+        ]
+      },
+      {
+        id: "sci",
+        name: "วิทยาศาสตร์",
+        icon: "🔬",
+        theme: "theme-sci",
+        desc: "สิ่งมีชีวิต สสาร และระบบสุริยะ (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "ข้อใดจัดเป็น 'สัตว์ไม่มีกระดูกสันหลัง' ทั้งหมด",
+            options: ["แมงกะพรุน ดาวทะเล หมึก", "ปลาทู กบ เต่า", "นกกระจอก ค้างคาว งู", "จระเข้ ปลากระเบน กุ้ง"],
+            answerIndex: 0,
+            explanation: "แมงกะพรุน ดาวทะเล และหมึก ไม่มีแกนกระดูกสันหลังในร่างกาย"
+          },
+          {
+            question: "ส่วนประกอบใดของพืชทำหน้าที่หลักในการสร้างอาหาร (สังเคราะห์ด้วยแสง)",
+            options: ["ราก", "ใบ", "ลำต้น", "ดอก"],
+            answerIndex: 1,
+            explanation: "ใบมีสารสีเขียวเรียกว่า 'คลอโรฟิลล์' ช่วยดูดกลืนแสงเพื่อสร้างอาหาร"
+          },
+          {
+            question: "สสารในสถานะใดที่มีรูปร่างและปริมาตรคงที่ ไม่เปลี่ยนตามภาชนะ",
+            options: ["แก๊ส", "ของเหลว", "ของแข็ง", "ไอน้ำ"],
+            answerIndex: 2,
+            explanation: "ของแข็งมีอนุภาคเรียงชิดติดกัน ทำให้มีรูปร่างและปริมาตรคงที่เสมอ"
+          },
+          {
+            question: "ดาวเคราะห์ดวงใดอยู่ใกล้ดวงอาทิตย์มากที่สุด",
+            options: ["ดาวศุกร์", "โลก", "ดาวอังคาร", "ดาวพุธ"],
+            answerIndex: 3,
+            explanation: "ดาวพุธอยู่ใกล้ดวงอาทิตย์เป็นลำดับที่ 1 จึงโคจรรอบดวงอาทิตย์เร็วที่สุด"
+          },
+          {
+            question: "การที่ดวงจันทร์โคจรรอบโลก ทำให้เกิดปรากฏการณ์ใด",
+            options: ["ข้างขึ้น ข้างแรม", "กลางวัน กลางคืน", "ฤดูกาลทั้ง 4", "สุริยุปราคาทุกวัน"],
+            answerIndex: 0,
+            explanation: "การเปลี่ยนตำแหน่งของดวงจันทร์ขณะโคจรรอบโลก ทำให้เรามองเห็นส่วนสว่างของดวงจันทร์เปลี่ยนไปเกิดเป็นข้างขึ้นข้างแรม"
+          }
+        ]
+      },
+      {
+        id: "thai",
+        name: "ภาษาไทย",
+        icon: "📚",
+        theme: "theme-thai",
+        desc: "มาตราตัวสะกด คำควบกล้ำ และอักษรนำ (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "คำในข้อใดมีพยัญชนะควบกล้ำแท้ทั้งหมด",
+            options: ["กราบ พระ กล้วย", "จริง ไซร้ เศร้า", "ทราย ทรง ทรัพย์", "ตลาด ปลัด ขนม"],
+            answerIndex: 0,
+            explanation: "กราบ (กร) พระ (พร) กล้วย (กล) ออกเสียงพยัญชนะต้นสองตัวพร้อมกัน จัดเป็นควบกล้ำแท้"
+          },
+          {
+            question: "คำว่า 'ตลิ่ง' จัดเป็นคำชนิดใด",
+            options: ["คำควบกล้ำแท้", "อักษรนำ", "คำพ้องรูป", "คำเป็น"],
+            answerIndex: 1,
+            explanation: "ตลิ่ง อ่านออกเสียงพยางค์หน้าอะกึ่งเสียง และพยางค์หลังออกเสียงเหมือนมี ห นำ (ตะ-หลิ่ง)"
+          },
+          {
+            question: "ข้อใดสะกดด้วยมาตรา 'แม่กด' ทุกคำ",
+            options: ["เมฆ เลข สุข", "ภาพ บาป กราฟ", "ตรวจ รสชาติ กฎหมาย", "ผล บอล วานร"],
+            answerIndex: 2,
+            explanation: "ตรวจ (จ), รส (ส), ชาติ (ต), กฎ (ฎ) ออกเสียงเหมือน ด สะกดทั้งหมด"
+          },
+          {
+            question: "คำว่า 'เพลา' ในข้อใดอ่านว่า 'เพ-ลา'",
+            options: ["เพลาเกวียนหัก", "เพลาล้อรถยนต์", "เพลาเหล็กแข็งแรง", "ถึงเพลาอาหารเย็นแล้ว"],
+            answerIndex: 3,
+            explanation: "'เพลา' ที่แปลว่า 'เวลา' อ่านว่า เพ-ลา ส่วนแกนล้อรถอ่านว่า เพลา (ควบกล้ำ)"
+          },
+          {
+            question: "สำนวน 'น้ำขึ้นให้รีบตัก' ตรงกับข้อใดมากที่สุด",
+            options: ["มีโอกาสดีควรรีบทำ", "พูดจาไพเราะอ่อนหวาน", "ทำอะไรเกินตัว", "รักกันมากจนแยกไม่ออก"],
+            answerIndex: 0,
+            explanation: "น้ำขึ้นให้รีบตัก หมายถึง เมื่อมีโอกาสหรือจังหวะที่ดีเข้ามา ควรรีบคว้าและลงมือทำ"
+          }
+        ]
+      },
+      {
+        id: "social",
+        name: "สังคมศึกษาฯ",
+        icon: "🌏",
+        theme: "theme-social",
+        desc: "หน้าที่พลเมือง เศรษฐศาสตร์ และภูมิศาสตร์ (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "ข้อใดคือบทบาทหน้าที่ของ 'พลเมืองดี' ในโรงเรียน",
+            options: ["ทิ้งขยะลงพื้นห้องเรียน", "ปฏิบัติตามกฎระเบียบของโรงเรียน", "แซงคิวซื้ออาหารกลางวัน", "ไม่ส่งการบ้านตามกำหนด"],
+            answerIndex: 1,
+            explanation: "การเคารพและปฏิบัติตามกฎระเบียบช่วยให้ส่วนรวมอยู่ร่วมกันอย่างสงบสุข"
+          },
+          {
+            question: "ปัจจัย 4 ที่จำเป็นต่อการดำรงชีวิตของมนุษย์ ได้แก่ข้อใด",
+            options: ["รถยนต์ โทรศัพท์ บ้าน เงิน", "อาหาร เสื้อผ้า ที่อยู่อาศัย ยารักษาโรค", "คอมพิวเตอร์ อาหาร เครื่องประดับ น้ำ", "ไฟฟ้า อินเทอร์เน็ต อาหาร เสื้อผ้า"],
+            answerIndex: 1,
+            explanation: "ปัจจัย 4 ประกอบด้วย อาหาร เครื่องนุ่งห่ม ที่อยู่อาศัย และยารักษาโรค"
+          },
+          {
+            question: "ผู้ที่ทำหน้าที่นำทรัพยากรมาผลิตเป็นสินค้าและบริการ เรียกว่าอะไร",
+            options: ["ผู้บริโภค", "ผู้ซื้อ", "ผู้ผลิต", "ผู้ค้าปลีก"],
+            answerIndex: 2,
+            explanation: "ผู้ผลิต คือ ผู้ที่นำปัจจัยการผลิตมาแปรรูปให้เกิดเป็นสินค้าหรือบริการ"
+          },
+          {
+            question: "สัญลักษณ์ 'สีฟ้า' ในแผนที่ภูมิประเทศมักใช้แทนสิ่งใด",
+            options: ["ป่าไม้", "ภูเขาสูง", "พื้นที่ราบ", "แหล่งน้ำ แม่น้ำ ทะเล"],
+            answerIndex: 3,
+            explanation: "สีฟ้าและสีน้ำเงินในแผนที่ใช้แสดงพื้นที่ที่เป็นแหล่งน้ำต่าง ๆ"
+          },
+          {
+            question: "วันสำคัญทางพระพุทธศาสนาใดที่พระพุทธเจ้าทรงแสดง 'โอวาทปาติโมกข์'",
+            options: ["วันมาฆบูชา", "วันวิสาขบูชา", "วันอาสาฬหบูชา", "วันเข้าพรรษา"],
+            answerIndex: 0,
+            explanation: "วันมาฆบูชา ตรงกับวันขึ้น 15 ค่ำ เดือน 3 เป็นวันที่พระพุทธเจ้าทรงแสดงโอวาทปาติโมกข์"
+          }
+        ]
+      },
+      {
+        id: "eng",
+        name: "ภาษาอังกฤษ",
+        icon: "🔤",
+        theme: "theme-eng",
+        desc: "คำศัพท์และไวยากรณ์พื้นฐาน ป.4 (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "She _______ a student in Grade 4.",
+            options: ["is", "am", "are", "have"],
+            answerIndex: 0,
+            explanation: "ประธานเป็นเอกพจน์ (She) ใช้คู่กับกริยา 'is'"
+          },
+          {
+            question: "What time is it? (07:30) -> It is _______.",
+            options: ["seven o'clock", "seven thirty", "seven thirteen", "thirty seven"],
+            answerIndex: 1,
+            explanation: "07:30 อ่านเรียงตัวเลขชั่วโมงและนาทีได้ว่า seven thirty"
+          },
+          {
+            question: "ข้อใดหมายถึง 'วิชาวิทยาศาสตร์'",
+            options: ["Mathematics", "History", "Science", "Geography"],
+            answerIndex: 2,
+            explanation: "Science = วิทยาศาสตร์, Mathematics = คณิตศาสตร์, History = ประวัติศาสตร์"
+          },
+          {
+            question: "I _______ two brothers and one sister.",
+            options: ["has", "is", "am", "have"],
+            answerIndex: 3,
+            explanation: "ประธาน 'I' ใช้คู่กับ 'have' (แปลว่า มี)"
+          },
+          {
+            question: "Where do you buy medicine? (คุณซื้อยาได้ที่ไหน)",
+            options: ["Pharmacy / Drugstore", "Bakery", "Library", "Post office"],
+            answerIndex: 0,
+            explanation: "Pharmacy หรือ Drugstore แปลว่า ร้านขายยา"
+          }
+        ]
+      },
+      {
+        id: "hist",
+        name: "ประวัติศาสตร์",
+        icon: "🏛️",
+        theme: "theme-hist",
+        desc: "ยุคสมัยและหลักฐานทางประวัติศาสตร์ (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "เกณฑ์ใดที่ใช้แบ่ง 'สมัยก่อนประวัติศาสตร์' กับ 'สมัยประวัติศาสตร์'",
+            options: ["การประดิษฐ์ตัวอักษรขึ้นใช้", "การรู้จักใช้ไฟ", "การสร้างบ้านเรือน", "การเพาะปลูกข้าว"],
+            answerIndex: 0,
+            explanation: "เมื่อมนุษย์เริ่มประดิษฐ์ตัวอักษรเพื่อบันทึกเรื่องราวได้ จึงเข้าสู่สมัยประวัติศาสตร์"
+          },
+          {
+            question: "ข้อใดจัดเป็น 'หลักฐานที่เป็นลายลักษณ์อักษร'",
+            options: ["โครงกระดูกมนุษย์โบราณ", "ศิลาจารึก", "ขวานหินขัด", "เครื่องปั้นดินเผาบ้านเชียง"],
+            answerIndex: 1,
+            explanation: "ศิลาจารึกมีการบันทึกตัวอักษรลงบนแผ่นหิน จึงเป็นหลักฐานที่เป็นลายลักษณ์อักษร"
+          },
+          {
+            question: "อาณาจักรสุโขทัยมีพระมหากษัตริย์พระองค์ใดทรงประดิษฐ์ 'ลายสือไทย'",
+            options: ["พ่อขุนศรีอินทราทิตย์", "พ่อขุนบานเมือง", "พ่อขุนรามคำแหงมหาราช", "พระมหาธรรมราชาที่ 1 (ลิไท)"],
+            answerIndex: 2,
+            explanation: "พ่อขุนรามคำแหงมหาราชทรงประดิษฐ์อักษรไทย (ลายสือไทย) เมื่อ พ.ศ. 1826"
+          },
+          {
+            question: "คำว่า 'ทศวรรษ' หมายถึงช่วงเวลากี่ปี",
+            options: ["100 ปี", "1,000 ปี", "50 ปี", "10 ปี"],
+            answerIndex: 3,
+            explanation: "ทศวรรษ = 10 ปี, ศตวรรษ = 100 ปี, สหัสวรรษ = 1,000 ปี"
+          },
+          {
+            question: "1 ศตวรรษ เท่ากับกี่ปี",
+            options: ["100 ปี", "10 ปี", "500 ปี", "1,000 ปี"],
+            answerIndex: 0,
+            explanation: "1 ศตวรรษ มีค่าเท่ากับรอบระยะเวลา 100 ปี"
+          }
+        ]
+      }
+    ];
+
+    let currentSubject = null;
+    let currentQIndex = 0;
+    let sessionScore = 0;
+    let comboCount = 0;
+    let bestScores = JSON.parse(localStorage.getItem('p4_game_scores') || '{}');
+
+    const optLabels = ['ก', 'ข', 'ค', 'ง'];
+    const cheerMessages = [
+      '🎉 เยี่ยมยอด! รับไปเลย 1 ดาว',
+      '⚡ เก่งสุด ๆ ตอบไวและแม่นมาก!',
+      '🌟 สุดยอด! พลังสมองเต็มร้อย',
+      '🚀 ถูกต้องนะคร้าบ! ลุยข้อต่อไปเลย'
+    ];
+
+    function init() {
+      runSplashAnimation();
+      renderHome();
+      updateTotalStars();
+    }
+
+    function updateTotalStars() {
+      let total = 0;
+      for (const key in bestScores) {
+        total += bestScores[key];
+      }
+      document.getElementById('totalStars').textContent = total;
+    }
+
+    function renderHome() {
+      const grid = document.getElementById('subjectGrid');
+      grid.innerHTML = '';
+
+      GAME_DATA.forEach(subj => {
+        const best = bestScores[subj.id] || 0;
+        const totalQ = subj.questions.length;
+        const isCleared = best === totalQ && totalQ > 0;
+
+        const card = document.createElement('div');
+        card.className = `subject-card ${subj.theme}`;
+        card.onclick = () => startSubject(subj.id);
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top-row">
+              <div class="card-icon">${subj.icon}</div>
+              <span class="play-tag">${isCleared ? '👑 พิชิตครบแล้ว!' : '▶ กดเพื่อลุย'}</span>
+            </div>
+            <h2 class="card-title">${subj.name}</h2>
+            <p class="card-desc">${subj.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span>จำนวน ${totalQ} ข้อ</span>
+            <span>⭐ ${best} / ${totalQ}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function startSubject(subjectId) {
+      currentSubject = GAME_DATA.find(s => s.id === subjectId);
+      currentQIndex = 0;
+      sessionScore = 0;
+      comboCount = 0;
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qData = currentSubject.questions[currentQIndex];
+      const totalQ = currentSubject.questions.length;
+
+      document.getElementById('progressText').textContent = `${currentSubject.name} • ข้อที่ ${currentQIndex + 1} / ${totalQ}`;
+      document.getElementById('progressFill').style.width = `${(currentQIndex / totalQ) * 100}%`;
+      document.getElementById('questionText').textContent = `${currentQIndex + 1}. ${qData.question}`;
+
+      const comboBadge = document.getElementById('comboBadge');
+      if (comboCount >= 2) {
+        comboBadge.textContent = `🔥 ตอบถูกติดกัน ${comboCount} ข้อ!`;
+        comboBadge.classList.remove('hidden');
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.add('hidden');
+      feedbackBox.classList.remove('is-correct', 'is-wrong');
+
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+
+      qData.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="opt-prefix">${optLabels[idx]}</span> <span>${optText}</span>`;
+        btn.onclick = () => checkAnswer(idx);
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIdx) {
+      const qData = currentSubject.questions[currentQIndex];
+      const buttons = document.querySelectorAll('.option-btn');
+      const isCorrect = selectedIdx === qData.answerIndex;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qData.answerIndex) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const feedbackDesc = document.getElementById('feedbackDesc');
+      const nextBtn = document.getElementById('nextBtn');
+
+      if (isCorrect) {
+        sessionScore++;
+        comboCount++;
+        feedbackBox.classList.add('is-correct');
+        const randomCheer = cheerMessages[Math.floor(Math.random() * cheerMessages.length)];
+        feedbackTitle.textContent = comboCount >= 3 ? `🔥 คอมโบ ${comboCount} ข้อรวด! รับ 1 ดาว` : randomCheer;
+      } else {
+        comboCount = 0;
+        feedbackBox.classList.add('is-wrong');
+        feedbackTitle.textContent = `💪 เกือบถูกแล้ว! (คำตอบที่ถูกคือข้อ ${optLabels[qData.answerIndex]})`;
+      }
+
+      const comboBadge = document.getElementById('comboBadge');
+      if (comboCount >= 2) {
+        comboBadge.textContent = `🔥 ตอบถูกติดกัน ${comboCount} ข้อ!`;
+        comboBadge.classList.remove('hidden');
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+
+      feedbackDesc.textContent = `💡 เทคนิคจำง่าย: ${qData.explanation}`;
+      nextBtn.textContent = (currentQIndex + 1 < currentSubject.questions.length) ? 'ลุยข้อถัดไป ➔' : 'ดูสรุปดาวรางวัล 🏆';
+      feedbackBox.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQIndex++;
+      if (currentQIndex < currentSubject.questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const totalQ = currentSubject.questions.length;
+      const prevBest = bestScores[currentSubject.id] || 0;
+      if (sessionScore > prevBest) {
+        bestScores[currentSubject.id] = sessionScore;
+        localStorage.setItem('p4_game_scores', JSON.stringify(bestScores));
+        updateTotalStars();
+      }
+
+      const ratio = sessionScore / totalQ;
+      document.getElementById('resultEmoji').textContent = ratio >= 0.8 ? '🏆' : ratio >= 0.5 ? '🌟' : '🚀';
+      document.getElementById('resultTitle').textContent = ratio >= 0.8 ? 'สุดยอดแชมป์ ป.4!' : ratio >= 0.5 ? 'เก่งมาก! อีกนิดเดียวจะเต็มแล้ว' : 'สู้ต่อไปนะคนเก่ง!';
+      document.getElementById('resultScore').textContent = `วิชา${currentSubject.name}: พิชิตได้ ${sessionScore} / ${totalQ} ดาว`;
+    }
+
+    function restartSubject() {
+      startSubject(currentSubject.id);
+    }
+
+    function goHome() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      renderHome();
+    }
+
+    function resetProgress() {
+      if (confirm('ต้องการล้างสถิติดาวทั้งหมดเพื่อเริ่มเล่นใหม่ใช่หรือไม่?')) {
+        bestScores = {};
+        localStorage.removeItem('p4_game_scores');
+        updateTotalStars();
+        renderHome();
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
