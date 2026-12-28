@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ตะลุยด่านความรู้ ป.4 - 6 วิชา</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #3b82f6;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 20px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Sukhumvit Set', 'Thonburi', 'Leelawadee UI', 'Sarabun', 'Tahoma', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .title-group p {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .star-badge {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      border: none;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:active {
+      transform: scale(0.96);
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .subject-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .subject-card:active {
+      transform: scale(0.97);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+      line-height: 1.4;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .theme-math { background: #fff7ed; border-color: #fed7aa; }
+    .theme-math .card-title { color: #c2410c; }
+
+    .theme-sci { background: #eff6ff; border-color: #bfdbfe; }
+    .theme-sci .card-title { color: #1d4ed8; }
+
+    .theme-thai { background: #fdf2f8; border-color: #fbcfe8; }
+    .theme-thai .card-title { color: #be185d; }
+
+    .theme-social { background: #f0fdf4; border-color: #bbf7d0; }
+    .theme-social .card-title { color: #15803d; }
+
+    .theme-eng { background: #f5f3ff; border-color: #ddd6fe; }
+    .theme-eng .card-title { color: #6d28d9; }
+
+    .theme-hist { background: #fefce8; border-color: #fef08a; }
+    .theme-hist .card-title { color: #a16207; }
+
+    .hidden { display: none !important; }
+
+    .quiz-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .btn-back {
+      background: #f1f5f9;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .progress-text {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      color: #0f172a;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .options-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+
+    .opt-prefix {
+      background: #e2e8f0;
+      color: #334155;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .opt-prefix { background: var(--success); color: white; }
+    .option-btn.wrong .opt-prefix { background: var(--danger); color: white; }
+
+    .feedback-box {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 16px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: #ecfdf5;
+      border: 2px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .feedback-box.is-wrong {
+      background: #fef2f2;
+      border: 2px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin: 0 0 6px;
+    }
+
+    .feedback-desc {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .btn-next {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-next:active {
+      transform: scale(0.98);
+    }
+
+    .result-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .result-emoji {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .result-score {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>🎮 ตะลุยด่านความรู้ ป.4</h1>
+        <p>เฉพาะน้องนับตังค์ ป.4</p>
+      </div>
+      <div class="stats-bar">
+        <div class="star-badge">⭐ <span id="totalStars">0</span> ดาว</div>
+        <button class="btn-reset" onclick="resetProgress()">รีเซ็ตคะแนน</button>
+      </div>
+    </header>
+
+    <main id="homeScreen">
+      <div class="subject-grid" id="subjectGrid"></div>
+    </main>
+
+    <section id="quizScreen" class="quiz-box hidden">
+      <div class="quiz-top">
+        <button class="btn-back" onclick="goHome()">← กลับหน้าหลัก</button>
+        <div class="progress-text" id="progressText">ข้อที่ 1 / 12</div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <div class="question-text" id="questionText">คำถาม...</div>
+      <div class="options-list" id="optionsList"></div>
+
+      <div id="feedbackBox" class="feedback-box hidden">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div class="feedback-desc" id="feedbackDesc"></div>
+        <button class="btn-next" id="nextBtn" onclick="nextQuestion()">ข้อถัดไป ➔</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="result-box hidden">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <h2 class="result-title" id="resultTitle">เก่งมาก!</h2>
+      <div class="result-score" id="resultScore">ได้คะแนน 10 / 12</div>
+      <div class="result-actions">
+        <button class="btn-action btn-primary" onclick="restartSubject()">เล่นวิชานี้อีกครั้ง</button>
+        <button class="btn-action btn-secondary" onclick="goHome()">เลือกวิชาอื่น</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>คลังเกมฝึกทักษะ ป.4 ครบ 6 วิชา • ออกแบบเพื่อการเรียนรู้บน iPad</footer>
+
+  <script>
+    const GAME_DATA = [
+      {
+        id: "math",
+        name: "คณิตศาสตร์",
+        icon: "🔢",
+        theme: "theme-math",
+        desc: "จำนวนนับที่มากกว่า 100,000 (ชุดที่ 1)",
+        questions: [
+          {
+            question: "จำนวน 125,406 เขียนเป็นตัวเลขไทยตรงกับข้อใด",
+            options: ["๑๒๕,๔๐๖", "๑๒๕,๔๖๐", "๑๒๕,๖๐๔", "๑๕๒,๔๐๖"],
+            answerIndex: 0,
+            explanation: "แทนตัวเลขฮินดูอารบิกแต่ละตัวด้วยตัวเลขไทยในตำแหน่งเดิม (1→๑, 2→๒, 5→๕, 4→๔, 0→๐, 6→๖)"
+          },
+          {
+            question: "จำนวน 308,715 อ่านว่าอย่างไร",
+            options: [
+              "สามแสนแปดหมื่นเจ็ดพันหนึ่งร้อยห้าสิบ",
+              "สามแสนแปดพันเจ็ดร้อยสิบห้า",
+              "สามแสนแปดพันเจ็ดร้อยห้าสิบ",
+              "สามแสนแปดหมื่นเจ็ดร้อยสิบห้า"
+            ],
+            answerIndex: 1,
+            explanation: "3 อยู่หลักแสน, 0 หลักหมื่นไม่ต้องอ่าน, 8 อยู่หลักพัน (แปดพัน), 7 หลักร้อย และ 15 อ่านว่า สิบห้า"
+          },
+          {
+            question: "เขียน ๔๗๐,๐๓๒ เป็นตัวเลขฮินดูอารบิกได้ตรงกับข้อใด",
+            options: ["47,032", "470,320", "470,032", "407,032"],
+            answerIndex: 2,
+            explanation: "เปลี่ยนตัวเลขไทยเป็นฮินดูอารบิกทีละหลักโดยคงตำแหน่งเลข 0 ไว้เหมือนเดิม"
+          },
+          {
+            question: "เขียน 605,109 เป็นตัวเลขไทยได้ตรงกับข้อใด",
+            options: ["๖๕,๑๐๙", "๖๐๕,๑๙๐", "๖๕๐,๑๐๙", "๖๐๕,๑๐๙"],
+            answerIndex: 3,
+            explanation: "คงตำแหน่งเลข 0 ในหลักหมื่นและหลักสิบไว้ แล้วเปลี่ยนเป็นตัวเลขไทยทีละตัว"
+          },
+          {
+            question: "จำนวน 781,250 เขียนเป็นตัวหนังสือได้ตรงกับข้อใด",
+            options: [
+              "เจ็ดแสนแปดหมื่นหนึ่งพันสองร้อยห้าสิบ",
+              "เจ็ดแสนแปดหมื่นเอ็ดพันสองร้อยห้าสิบ",
+              "เจ็ดแสนแปดพันหนึ่งร้อยยี่สิบห้า",
+              "เจ็ดแสนแปดหมื่นหนึ่งร้อยยี่สิบห้า"
+            ],
+            answerIndex: 0,
+            explanation: "อ่านเรียงจากหลักที่มีค่ามากที่สุดไปหลักหน่วย (หนึ่งพัน ไม่ใช่ เอ็ดพัน)"
+          },
+          {
+            question: "“เก้าแสนสี่ร้อยแปด” เขียนเป็นตัวเลขฮินดูอารบิกได้ตรงกับข้อใด",
+            options: ["900,480", "900,408", "904,008", "90,408"],
+            answerIndex: 1,
+            explanation: "เก้าแสน (900,000) + สี่ร้อย (400) + แปด (8) หลักที่ไม่ได้กล่าวถึงให้เติม 0"
+          },
+          {
+            question: "“หนึ่งล้านสองหมื่นห้าพันสามร้อยสี่สิบ” เขียนเป็นตัวเลขไทยได้ตรงกับข้อใด",
+            options: ["๑,๒๕๐,๓๔๐", "๑,๐๒๕,๓๐๔", "๑,๐๒๕,๓๔๐", "๑,๒๐๕,๓๔๐"],
+            answerIndex: 2,
+            explanation: "1,000,000 + 20,000 + 5,000 + 300 + 40 = 1,025,340 (อย่าลืมเติม 0 ในหลักแสนและหลักหน่วย)"
+          },
+          {
+            question: "จำนวน ๒,๓๐๔,๕๐๖ เขียนเป็นตัวหนังสือได้ตรงกับข้อใด",
+            options: [
+              "สองล้านสามแสนสี่หมื่นห้าร้อยหก",
+              "สองล้านสามหมื่นสี่พันห้าร้อยหก",
+              "สองล้านสามแสนสี่พันห้าสิบหก",
+              "สองล้านสามแสนสี่พันห้าร้อยหก"
+            ],
+            answerIndex: 3,
+            explanation: "2 หลักล้าน, 3 หลักแสน, 4 หลักพัน, 5 หลักร้อย, 6 หลักหน่วย (หลักหมื่นและหลักสิบเป็น 0 ไม่ต้องอ่าน)"
+          },
+          {
+            question: "“สามล้านหกแสนเจ็ดหมื่นแปดพันเก้าร้อยยี่สิบเอ็ด” เขียนเป็นตัวเลขฮินดูอารบิกได้อย่างไร",
+            options: ["3,678,921", "3,687,921", "3,678,912", "3,768,921"],
+            answerIndex: 0,
+            explanation: "คำว่า “ยี่สิบเอ็ด” หมายถึง 21 และหลักอื่น ๆ เรียงตามค่าประจำหลักได้ 3,678,921"
+          },
+          {
+            question: "“สามล้านหกแสนเจ็ดหมื่นแปดพันเก้าร้อยยี่สิบเอ็ด” เขียนเป็นตัวเลขไทยได้อย่างไร",
+            options: ["๓,๖๗๘,๙๑๒", "๓,๖๗๘,๙๒๑", "๓,๖๘๗,๙๒๑", "๓,๖๗๘,๒๙๑"],
+            answerIndex: 1,
+            explanation: "แปลงจาก 3,678,921 เป็นตัวเลขไทยทีละหลักโดยไม่สลับตำแหน่ง"
+          },
+          {
+            question: "จำนวน 4,050,607 เขียนเป็นตัวเลขไทยได้ตรงกับข้อใด",
+            options: ["๔,๕๐๐,๖๐๗", "๔,๐๕๐,๖๗๐", "๔,๐๕๐,๖๐๗", "๔,๕๐,๖๐๗"],
+            answerIndex: 2,
+            explanation: "คงตำแหน่งเลข 0 ในหลักแสน หลักพัน และหลักสิบไว้ครบถ้วน"
+          },
+          {
+            question: "จำนวน 4,050,607 เขียนเป็นตัวหนังสือได้ตรงกับข้อใด",
+            options: [
+              "สี่ล้านห้าแสนหกร้อยเจ็ด",
+              "สี่ล้านห้าหมื่นหกพันเจ็ด",
+              "สี่ล้านห้าหมื่นหกร้อยเจ็ดสิบ",
+              "สี่ล้านห้าหมื่นหกร้อยเจ็ด"
+            ],
+            answerIndex: 3,
+            explanation: "4,000,000 + 50,000 + 600 + 7 อ่านว่า สี่ล้านห้าหมื่นหกร้อยเจ็ด"
+          }
+        ]
+      },
+      {
+        id: "sci",
+        name: "วิทยาศาสตร์",
+        icon: "🔬",
+        theme: "theme-sci",
+        desc: "สิ่งมีชีวิต สสาร และระบบสุริยะ (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "ข้อใดจัดเป็น 'สัตว์ไม่มีกระดูกสันหลัง' ทั้งหมด",
+            options: ["แมงกะพรุน ดาวทะเล หมึก", "ปลาทู กบ เต่า", "นกกระจอก ค้างคาว งู", "จระเข้ ปลากระเบน กุ้ง"],
+            answerIndex: 0,
+            explanation: "แมงกะพรุน ดาวทะเล และหมึก ไม่มีแกนกระดูกสันหลังในร่างกาย"
+          },
+          {
+            question: "ส่วนประกอบใดของพืชทำหน้าที่หลักในการสร้างอาหาร (สังเคราะห์ด้วยแสง)",
+            options: ["ราก", "ใบ", "ลำต้น", "ดอก"],
+            answerIndex: 1,
+            explanation: "ใบมีสารสีเขียวเรียกว่า 'คลอโรฟิลล์' ช่วยดูดกลืนแสงเพื่อสร้างอาหาร"
+          },
+          {
+            question: "สสารในสถานะใดที่มีรูปร่างและปริมาตรคงที่ ไม่เปลี่ยนตามภาชนะ",
+            options: ["แก๊ส", "ของเหลว", "ของแข็ง", "ไอน้ำ"],
+            answerIndex: 2,
+            explanation: "ของแข็งมีอนุภาคเรียงชิดติดกัน ทำให้มีรูปร่างและปริมาตรคงที่เสมอ"
+          },
+          {
+            question: "ดาวเคราะห์ดวงใดอยู่ใกล้ดวงอาทิตย์มากที่สุด",
+            options: ["ดาวศุกร์", "โลก", "ดาวอังคาร", "ดาวพุธ"],
+            answerIndex: 3,
+            explanation: "ดาวพุธอยู่ใกล้ดวงอาทิตย์เป็นลำดับที่ 1 จึงโคจรรอบดวงอาทิตย์เร็วที่สุด"
+          },
+          {
+            question: "การที่ดวงจันทร์โคจรรอบโลก ทำให้เกิดปรากฏการณ์ใด",
+            options: ["ข้างขึ้น ข้างแรม", "กลางวัน กลางคืน", "ฤดูกาลทั้ง 4", "สุริยุปราคาทุกวัน"],
+            answerIndex: 0,
+            explanation: "การเปลี่ยนตำแหน่งของดวงจันทร์ขณะโคจรรอบโลก ทำให้เรามองเห็นส่วนสว่างของดวงจันทร์เปลี่ยนไปเกิดเป็นข้างขึ้นข้างแรม"
+          }
+        ]
+      },
+      {
+        id: "thai",
+        name: "ภาษาไทย",
+        icon: "📚",
+        theme: "theme-thai",
+        desc: "มาตราตัวสะกด คำควบกล้ำ และอักษรนำ (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "คำในข้อใดมีพยัญชนะควบกล้ำแท้ทั้งหมด",
+            options: ["กราบ พระ กล้วย", "จริง ไซร้ เศร้า", "ทราย ทรง ทรัพย์", "ตลาด ปลัด ขนม"],
+            answerIndex: 0,
+            explanation: "กราบ (กร) พระ (พร) กล้วย (กล) ออกเสียงพยัญชนะต้นสองตัวพร้อมกัน จัดเป็นควบกล้ำแท้"
+          },
+          {
+            question: "คำว่า 'ตลิ่ง' จัดเป็นคำชนิดใด",
+            options: ["คำควบกล้ำแท้", "อักษรนำ", "คำพ้องรูป", "คำเป็น"],
+            answerIndex: 1,
+            explanation: "ตลิ่ง อ่านออกเสียงพยางค์หน้าอะกึ่งเสียง และพยางค์หลังออกเสียงเหมือนมี ห นำ (ตะ-หลิ่ง)"
+          },
+          {
+            question: "ข้อใดสะกดด้วยมาตรา 'แม่กด' ทุกคำ",
+            options: ["เมฆ เลข สุข", "ภาพ บาป กราฟ", "ตรวจ รสชาติ กฎหมาย", "ผล บอล วานร"],
+            answerIndex: 2,
+            explanation: "ตรวจ (จ), รส (ส), ชาติ (ต), กฎ (ฎ) ออกเสียงเหมือน ด สะกดทั้งหมด"
+          },
+          {
+            question: "คำว่า 'เพลา' ในข้อใดอ่านว่า 'เพ-ลา'",
+            options: ["เพลาเกวียนหัก", "เพลาล้อรถยนต์", "เพลาเหล็กแข็งแรง", "ถึงเพลาอาหารเย็นแล้ว"],
+            answerIndex: 3,
+            explanation: "'เพลา' ที่แปลว่า 'เวลา' อ่านว่า เพ-ลา ส่วนแกนล้อรถอ่านว่า เพลา (ควบกล้ำ)"
+          },
+          {
+            question: "สำนวน 'น้ำขึ้นให้รีบตัก' ตรงกับข้อใดมากที่สุด",
+            options: ["มีโอกาสดีควรรีบทำ", "พูดจาไพเราะอ่อนหวาน", "ทำอะไรเกินตัว", "รักกันมากจนแยกไม่ออก"],
+            answerIndex: 0,
+            explanation: "น้ำขึ้นให้รีบตัก หมายถึง เมื่อมีโอกาสหรือจังหวะที่ดีเข้ามา ควรรีบคว้าและลงมือทำ"
+          }
+        ]
+      },
+      {
+        id: "social",
+        name: "สังคมศึกษาฯ",
+        icon: "🌏",
+        theme: "theme-social",
+        desc: "หน้าที่พลเมือง เศรษฐศาสตร์ และภูมิศาสตร์ (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "ข้อใดคือบทบาทหน้าที่ของ 'พลเมืองดี' ในโรงเรียน",
+            options: ["ทิ้งขยะลงพื้นห้องเรียน", "ปฏิบัติตามกฎระเบียบของโรงเรียน", "แซงคิวซื้ออาหารกลางวัน", "ไม่ส่งการบ้านตามกำหนด"],
+            answerIndex: 1,
+            explanation: "การเคารพและปฏิบัติตามกฎระเบียบช่วยให้ส่วนรวมอยู่ร่วมกันอย่างสงบสุข"
+          },
+          {
+            question: "ปัจจัย 4 ที่จำเป็นต่อการดำรงชีวิตของมนุษย์ ได้แก่ข้อใด",
+            options: ["รถยนต์ โทรศัพท์ บ้าน เงิน", "อาหาร เสื้อผ้า ที่อยู่อาศัย ยารักษาโรค", "คอมพิวเตอร์ อาหาร เครื่องประดับ น้ำ", "ไฟฟ้า อินเทอร์เน็ต อาหาร เสื้อผ้า"],
+            answerIndex: 1,
+            explanation: "ปัจจัย 4 ประกอบด้วย อาหาร เครื่องนุ่งห่ม ที่อยู่อาศัย และยารักษาโรค"
+          },
+          {
+            question: "ผู้ที่ทำหน้าที่นำทรัพยากรมาผลิตเป็นสินค้าและบริการ เรียกว่าอะไร",
+            options: ["ผู้บริโภค", "ผู้ซื้อ", "ผู้ผลิต", "ผู้ค้าปลีก"],
+            answerIndex: 2,
+            explanation: "ผู้ผลิต คือ ผู้ที่นำปัจจัยการผลิตมาแปรรูปให้เกิดเป็นสินค้าหรือบริการ"
+          },
+          {
+            question: "สัญลักษณ์ 'สีฟ้า' ในแผนที่ภูมิประเทศมักใช้แทนสิ่งใด",
+            options: ["ป่าไม้", "ภูเขาสูง", "พื้นที่ราบ", "แหล่งน้ำ แม่น้ำ ทะเล"],
+            answerIndex: 3,
+            explanation: "สีฟ้าและสีน้ำเงินในแผนที่ใช้แสดงพื้นที่ที่เป็นแหล่งน้ำต่าง ๆ"
+          },
+          {
+            question: "วันสำคัญทางพระพุทธศาสนาใดที่พระพุทธเจ้าทรงแสดง 'โอวาทปาติโมกข์'",
+            options: ["วันมาฆบูชา", "วันวิสาขบูชา", "วันอาสาฬหบูชา", "วันเข้าพรรษา"],
+            answerIndex: 0,
+            explanation: "วันมาฆบูชา ตรงกับวันขึ้น 15 ค่ำ เดือน 3 เป็นวันที่พระพุทธเจ้าทรงแสดงโอวาทปาติโมกข์"
+          }
+        ]
+      },
+      {
+        id: "eng",
+        name: "ภาษาอังกฤษ",
+        icon: "🔤",
+        theme: "theme-eng",
+        desc: "คำศัพท์และไวยากรณ์พื้นฐาน ป.4 (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "She _______ a student in Grade 4.",
+            options: ["is", "am", "are", "have"],
+            answerIndex: 0,
+            explanation: "ประธานเป็นเอกพจน์ (She) ใช้คู่กับกริยา 'is'"
+          },
+          {
+            question: "What time is it? (07:30) -> It is _______.",
+            options: ["seven o'clock", "seven thirty", "seven thirteen", "thirty seven"],
+            answerIndex: 1,
+            explanation: "07:30 อ่านเรียงตัวเลขชั่วโมงและนาทีได้ว่า seven thirty"
+          },
+          {
+            question: "ข้อใดหมายถึง 'วิชาวิทยาศาสตร์'",
+            options: ["Mathematics", "History", "Science", "Geography"],
+            answerIndex: 2,
+            explanation: "Science = วิทยาศาสตร์, Mathematics = คณิตศาสตร์, History = ประวัติศาสตร์"
+          },
+          {
+            question: "I _______ two brothers and one sister.",
+            options: ["has", "is", "am", "have"],
+            answerIndex: 3,
+            explanation: "ประธาน 'I' ใช้คู่กับ 'have' (แปลว่า มี)"
+          },
+          {
+            question: "Where do you buy medicine? (คุณซื้อยาได้ที่ไหน)",
+            options: ["Pharmacy / Drugstore", "Bakery", "Library", "Post office"],
+            answerIndex: 0,
+            explanation: "Pharmacy หรือ Drugstore แปลว่า ร้านขายยา"
+          }
+        ]
+      },
+      {
+        id: "hist",
+        name: "ประวัติศาสตร์",
+        icon: "🏛️",
+        theme: "theme-hist",
+        desc: "ยุคสมัยและหลักฐานทางประวัติศาสตร์ (ตัวอย่าง 5 ข้อ)",
+        questions: [
+          {
+            question: "เกณฑ์ใดที่ใช้แบ่ง 'สมัยก่อนประวัติศาสตร์' กับ 'สมัยประวัติศาสตร์'",
+            options: ["การประดิษฐ์ตัวอักษรขึ้นใช้", "การรู้จักใช้ไฟ", "การสร้างบ้านเรือน", "การเพาะปลูกข้าว"],
+            answerIndex: 0,
+            explanation: "เมื่อมนุษย์เริ่มประดิษฐ์ตัวอักษรเพื่อบันทึกเรื่องราวได้ จึงเข้าสู่สมัยประวัติศาสตร์"
+          },
+          {
+            question: "ข้อใดจัดเป็น 'หลักฐานที่เป็นลายลักษณ์อักษร'",
+            options: ["โครงกระดูกมนุษย์โบราณ", "ศิลาจารึก", "ขวานหินขัด", "เครื่องปั้นดินเผาบ้านเชียง"],
+            answerIndex: 1,
+            explanation: "ศิลาจารึกมีการบันทึกตัวอักษรลงบนแผ่นหิน จึงเป็นหลักฐานที่เป็นลายลักษณ์อักษร"
+          },
+          {
+            question: "อาณาจักรสุโขทัยมีพระมหากษัตริย์พระองค์ใดทรงประดิษฐ์ 'ลายสือไทย'",
+            options: ["พ่อขุนศรีอินทราทิตย์", "พ่อขุนบานเมือง", "พ่อขุนรามคำแหงมหาราช", "พระมหาธรรมราชาที่ 1 (ลิไท)"],
+            answerIndex: 2,
+            explanation: "พ่อขุนรามคำแหงมหาราชทรงประดิษฐ์อักษรไทย (ลายสือไทย) เมื่อ พ.ศ. 1826"
+          },
+          {
+            question: "คำว่า 'ทศวรรษ' หมายถึงช่วงเวลากี่ปี",
+            options: ["100 ปี", "1,000 ปี", "50 ปี", "10 ปี"],
+            answerIndex: 3,
+            explanation: "ทศวรรษ = 10 ปี, ศตวรรษ = 100 ปี, สหัสวรรษ = 1,000 ปี"
+          },
+          {
+            question: "1 ศตวรรษ เท่ากับกี่ปี",
+            options: ["100 ปี", "10 ปี", "500 ปี", "1,000 ปี"],
+            answerIndex: 0,
+            explanation: "1 ศตวรรษ มีค่าเท่ากับรอบระยะเวลา 100 ปี"
+          }
+        ]
+      }
+    ];
+
+    let currentSubject = null;
+    let currentQIndex = 0;
+    let sessionScore = 0;
+    let bestScores = JSON.parse(localStorage.getItem('p4_game_scores') || '{}');
+
+    const optLabels = ['ก', 'ข', 'ค', 'ง'];
+
+    function init() {
+      renderHome();
+      updateTotalStars();
+    }
+
+    function updateTotalStars() {
+      let total = 0;
+      for (const key in bestScores) {
+        total += bestScores[key];
+      }
+      document.getElementById('totalStars').textContent = total;
+    }
+
+    function renderHome() {
+      const grid = document.getElementById('subjectGrid');
+      grid.innerHTML = '';
+
+      GAME_DATA.forEach(subj => {
+        const best = bestScores[subj.id] || 0;
+        const totalQ = subj.questions.length;
+
+        const card = document.createElement('div');
+        card.className = `subject-card ${subj.theme}`;
+        card.onclick = () => startSubject(subj.id);
+
+        card.innerHTML = `
+          <div>
+            <div class="card-icon">${subj.icon}</div>
+            <h2 class="card-title">${subj.name}</h2>
+            <p class="card-desc">${subj.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span>จำนวน ${totalQ} ข้อ</span>
+            <span>⭐ ${best} / ${totalQ}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function startSubject(subjectId) {
+      currentSubject = GAME_DATA.find(s => s.id === subjectId);
+      currentQIndex = 0;
+      sessionScore = 0;
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qData = currentSubject.questions[currentQIndex];
+      const totalQ = currentSubject.questions.length;
+
+      document.getElementById('progressText').textContent = `${currentSubject.name} • ข้อที่ ${currentQIndex + 1} / ${totalQ}`;
+      document.getElementById('progressFill').style.width = `${(currentQIndex / totalQ) * 100}%`;
+      document.getElementById('questionText').textContent = `${currentQIndex + 1}. ${qData.question}`;
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.add('hidden');
+      feedbackBox.classList.remove('is-correct', 'is-wrong');
+
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+
+      qData.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="opt-prefix">${optLabels[idx]}</span> <span>${optText}</span>`;
+        btn.onclick = () => checkAnswer(idx);
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIdx) {
+      const qData = currentSubject.questions[currentQIndex];
+      const buttons = document.querySelectorAll('.option-btn');
+      const isCorrect = selectedIdx === qData.answerIndex;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qData.answerIndex) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const feedbackDesc = document.getElementById('feedbackDesc');
+      const nextBtn = document.getElementById('nextBtn');
+
+      if (isCorrect) {
+        sessionScore++;
+        feedbackBox.classList.add('is-correct');
+        feedbackTitle.textContent = '🎉 ถูกต้อง! รับ 1 ดาว';
+      } else {
+        feedbackBox.classList.add('is-wrong');
+        feedbackTitle.textContent = `❌ ยังไม่ถูก (คำตอบที่ถูกคือข้อ ${optLabels[qData.answerIndex]})`;
+      }
+
+      feedbackDesc.textContent = `💡 คำอธิบาย: ${qData.explanation}`;
+      nextBtn.textContent = (currentQIndex + 1 < currentSubject.questions.length) ? 'ข้อถัดไป ➔' : 'ดูสรุปคะแนน 🏆';
+      feedbackBox.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQIndex++;
+      if (currentQIndex < currentSubject.questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const totalQ = currentSubject.questions.length;
+      const prevBest = bestScores[currentSubject.id] || 0;
+      if (sessionScore > prevBest) {
+        bestScores[currentSubject.id] = sessionScore;
+        localStorage.setItem('p4_game_scores', JSON.stringify(bestScores));
+        updateTotalStars();
+      }
+
+      const ratio = sessionScore / totalQ;
+      document.getElementById('resultEmoji').textContent = ratio >= 0.8 ? '🏆' : ratio >= 0.5 ? '👏' : '💪';
+      document.getElementById('resultTitle').textContent = ratio >= 0.8 ? 'สุดยอดไปเลย!' : ratio >= 0.5 ? 'ทำได้ดีมาก!' : 'พยายามอีกนิดนะ!';
+      document.getElementById('resultScore').textContent = `วิชา${currentSubject.name}: ได้ ${sessionScore} / ${totalQ} คะแนน`;
+    }
+
+    function restartSubject() {
+      startSubject(currentSubject.id);
+    }
+
+    function goHome() {
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      renderHome();
+    }
+
+    function resetProgress() {
+      if (confirm('ต้องการล้างสถิติดาวทั้งหมดเพื่อเริ่มเล่นใหม่ใช่หรือไม่?')) {
+        bestScores = {};
+        localStorage.removeItem('p4_game_scores');
+        updateTotalStars();
+        renderHome();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
