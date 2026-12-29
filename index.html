@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ฆ<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
@@ -851,7 +851,14 @@
 
       requestAnimationFrame(updateLoader);
     }
-
+        const importedMath = (typeof quizData !== 'undefined' && quizData.math)
+      ? quizData.math.flatMap(stage => stage.questions.map(item => ({
+          question: "[" + stage.title + "] " + item.q,
+          options: item.c,
+          answerIndex: item.a,
+          explanation: "เฉลยที่ถูกต้องคือข้อ " + ["ก", "ข", "ค", "ง"][item.a] + " (" + item.c[item.a] + ")"
+        })))
+      : [];
     const GAME_DATA = [
       {
         id: "math",
