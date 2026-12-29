@@ -1037,14 +1037,14 @@ footer {
 }
 </style>
 <!-- สิ้นสุดธีม AI Space Academy 2570 -->
-<!-- เริ่มต้นชุดไอคอนสติกเกอร์การ์ตูน 3D โมเดิร์นทั้ง 6 วิชา -->
+<!-- เริ่มต้นชุดไอคอนสติกเกอร์การ์ตูน 3D โมเดิร์นทั้ง 6 วิชา (ฉบับแก้ไขไม่ทับข้อความ) -->
 <style>
 .kawaii-ico-wrap {
   background: transparent !important;
   box-shadow: none !important;
   width: 56px !important;
   height: 56px !important;
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   padding: 0 !important;
@@ -1128,14 +1128,19 @@ footer {
   function upgradeIcons() {
     const cards = document.querySelectorAll('.subject-card, .card, [class*="card"]');
     cards.forEach(card => {
+      if (card.dataset.kawaiiDone) return;
       const text = card.innerText || '';
       for (const [key, svgCode] of Object.entries(svgs)) {
         if (text.includes(key)) {
-          const icoBox = card.querySelector('[class*="ico"], [class*="icon"], div > div:first-child');
-          if (icoBox && !icoBox.dataset.kawaii) {
-            icoBox.dataset.kawaii = '1';
-            icoBox.classList.add('kawaii-ico-wrap');
-            icoBox.innerHTML = svgCode;
+          const leaves = card.querySelectorAll('div, span');
+          for (const el of leaves) {
+            const t = el.textContent.trim();
+            if (el.children.length === 0 && t.length > 0 && t.length <= 4 && !/[ก-๙a-zA-Z0-9]/.test(t)) {
+              el.classList.add('kawaii-ico-wrap');
+              el.innerHTML = svgCode;
+              card.dataset.kawaiiDone = '1';
+              break;
+            }
           }
           break;
         }
