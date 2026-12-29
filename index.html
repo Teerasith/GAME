@@ -974,22 +974,8 @@ document.head.appendChild(fontLink);
 }
 
 body {
-  background: linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 50%, #eef2ff 100%) !important;
-  background-attachment: fixed !important;
+  background: #fefce8 url('bg.jpg') center/cover fixed no-repeat !important;
   color: #0f172a !important;
-}
-
-/* ตารางเส้นแสงอวกาศแบบสว่างน่ารักๆ */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(14, 165, 233, 0.08) 1.5px, transparent 1.5px),
-    linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1.5px, transparent 1.5px);
-  background-size: 40px 40px;
-  pointer-events: none;
-  z-index: -1;
 }
 
 /* กล่องหัวข้อด้านบน และ แถบภารกิจ */
