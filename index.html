@@ -733,7 +733,7 @@
   </style>
 </head>
 <body>
-  <!-- เริ่มต้นหน้าจอโหลดแบบรูปภาพ (ตำแหน่งด้านบน + หน่วงเวลาเพิ่ม) -->
+  <!-- เริ่มต้นหน้าจอโหลดแบบรูปภาพ (กึ่งกลางหน้าจอ + ขยายขนาดแถบ) -->
 <style>
 #splashScreen { display: none !important; }
 #img-splash {
@@ -744,8 +744,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding-top: 24px;
+  justify-content: center;
+  padding: 20px;
   overflow: hidden;
   transition: opacity 0.8s ease, visibility 0.8s ease;
 }
@@ -766,25 +766,27 @@
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  padding: 10px 20px;
-  border-radius: 99px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 20px 30px;
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
   text-align: center;
-  width: 260px;
-  border: 1.5px solid rgba(186, 230, 253, 0.9);
+  width: 90%;
+  max-width: 380px;
+  border: 2px solid rgba(186, 230, 253, 0.9);
 }
 .img-splash-txt {
-  font-size: 0.9rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #0369a1;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
 }
 .img-track {
   width: 100%;
-  height: 6px;
+  height: 14px;
   background: rgba(226, 232, 240, 0.85);
   border-radius: 99px;
   overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 .img-fill {
   height: 100%;
