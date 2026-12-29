@@ -960,6 +960,97 @@ document.head.appendChild(fontLink);
 })();
 </script>
 <!-- สิ้นสุดแอนิเมชัน AI Aerospace Launch 2570 -->
+  <!-- เริ่มต้นธีม AI Space Academy 2570 (โทนสว่างสำหรับเด็ก ป.4) -->
+<style>
+:root {
+  --bg-top: #e0f2fe !important;
+  --bg-mid: #f0f9ff !important;
+  --bg-bot: #eef2ff !important;
+  --surface: rgba(255, 255, 255, 0.9) !important;
+  --text: #0f172a !important;
+  --muted: #475569 !important;
+  --primary: #0284c7 !important;
+  --primary-shadow: #0369a1 !important;
+}
+
+body {
+  background: linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 50%, #eef2ff 100%) !important;
+  background-attachment: fixed !important;
+  color: #0f172a !important;
+}
+
+/* ตารางเส้นแสงอวกาศแบบสว่างน่ารักๆ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(14, 165, 233, 0.08) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1.5px, transparent 1.5px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* กล่องหัวข้อด้านบน และ แถบภารกิจ */
+header, .top-bar, .header-card, .mission-banner, .mission-box,
+[class*="header"], [class*="mission"], [class*="banner"] {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 2px solid #bae6fd !important;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.08) !important;
+  color: #0f172a !important;
+}
+
+/* การ์ดทั้ง 6 วิชา */
+.subject-card, .card, .quiz-card, .question-card, .modal-content,
+[class*="card"] {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+}
+
+.subject-card:hover, .card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 24px rgba(2, 132, 199, 0.16) !important;
+}
+
+/* ตัวหนังสืออ่านง่าย ชัดเจน */
+h1, h2, h3, strong {
+  color: #0f172a !important;
+}
+
+p, span, small, .desc, [class*="desc"], [class*="subtitle"] {
+  color: #475569 !important;
+}
+
+/* ป้ายจำนวนข้อและดาวด้านล่างการ์ด */
+.card-footer, .stats-pill, [class*="footer"], [class*="pill"], [class*="badge"] {
+  background: #f0f9ff !important;
+  border: 1px solid #bae6fd !important;
+  color: #0369a1 !important;
+}
+
+/* ปุ่มตัวเลือก ก-ง ในหน้าทำข้อสอบ */
+.option-btn, .choice-btn, [class*="option"], [class*="choice"] {
+  background: #ffffff !important;
+  border: 2px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.option-btn:hover, .choice-btn:hover {
+  border-color: #0284c7 !important;
+  background: #e0f2fe !important;
+}
+
+footer {
+  color: #64748b !important;
+}
+</style>
+<!-- สิ้นสุดธีม AI Space Academy 2570 -->
 
   <!-- หน้าจอโหลดเข้าแอป (Splash Screen 1% - 100% หน่วง 5 วินาที) -->
   <div id="splashScreen">
