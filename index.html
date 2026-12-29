@@ -733,186 +733,76 @@
   </style>
 </head>
 <body>
-  <!-- เริ่มต้นแอนิเมชัน AI Aerospace Launch 2570 -->
+  <!-- เริ่มต้นหน้าจอโหลดแบบรูปภาพ (Image Splash Screen) -->
 <style>
 #splashScreen { display: none !important; }
-#ai-splash {
+#img-splash {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: radial-gradient(circle at 50% 45%, #0f172a 0%, #020617 75%, #000000 100%);
+  background: #0f172a;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  padding-bottom: 60px;
   overflow: hidden;
-  perspective: 1000px;
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.7s ease;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
 }
-#ai-splash.hide {
+#img-splash.hide {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-.ai-grid {
+.img-splash-bg {
   position: absolute;
-  inset: -50%;
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
-  transform: rotateX(55deg);
-  animation: aiGridMove 6s linear infinite;
+  inset: 0;
+  background: url('splash.jpg') center/cover no-repeat;
+  animation: slowZoom 4.5s ease-out forwards;
 }
-.ai-stage {
+.img-splash-hud {
   position: relative;
-  width: 220px;
-  height: 220px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.ai-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1.5px solid rgba(56, 189, 248, 0.35);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
-}
-.ai-ring.r1 {
-  width: 190px;
-  height: 190px;
-  border-top-color: #38bdf8;
-  border-bottom-color: #818cf8;
-  animation: aiOrbit 4s linear infinite;
-}
-.ai-ring.r2 {
-  width: 150px;
-  height: 150px;
-  border-style: dashed;
-  border-color: rgba(129, 140, 248, 0.45);
-  animation: aiOrbitRev 6s linear infinite;
-}
-.ai-craft {
-  position: relative;
-  z-index: 3;
-  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.65));
-  animation: aiHover 1.6s ease-in-out infinite alternate;
-}
-.ai-craft.gyro {
-  animation: aiGyroSpin 1.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
-}
-.ai-craft.warp {
-  animation: aiHyperLaunch 0.95s cubic-bezier(0.6, 0.04, 0.98, 0.33) forwards;
-}
-.ai-plasma {
-  transform-origin: 50px 88px;
-  animation: aiPlasmaPulse 0.12s infinite alternate;
-}
-.ai-hud {
-  margin-top: 24px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 14px 24px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   text-align: center;
-  z-index: 3;
   width: 280px;
+  border: 2px solid #bae6fd;
 }
-.ai-badge {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 3px 10px;
-  border-radius: 99px;
-  margin-bottom: 10px;
+.img-splash-txt {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0369a1;
+  margin-bottom: 8px;
 }
-.ai-title {
-  color: #f8fafc;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  margin-bottom: 14px;
-  text-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
-}
-.ai-track {
+.img-track {
   width: 100%;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.1);
+  height: 8px;
+  background: #e2e8f0;
   border-radius: 99px;
   overflow: hidden;
 }
-.ai-fill {
+.img-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #38bdf8, #818cf8, #e879f9);
-  box-shadow: 0 0 12px #38bdf8;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  border-radius: 99px;
   transition: width 0.1s linear;
 }
-.ai-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: #94a3b8;
-  margin-top: 8px;
-  font-variant-numeric: tabular-nums;
-}
-@keyframes aiGridMove { from { background-position: 0 0; } to { background-position: 0 96px; } }
-@keyframes aiOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes aiOrbitRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-@keyframes aiHover { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
-@keyframes aiPlasmaPulse { from { transform: scaleY(0.85) scaleX(0.95); opacity: 0.85; } to { transform: scaleY(1.25) scaleX(1.05); opacity: 1; } }
-@keyframes aiGyroSpin {
-  0%   { transform: translateY(0) rotateY(0deg) scale(1); }
-  50%  { transform: translateY(-18px) rotateY(360deg) scale(1.1); }
-  100% { transform: translateY(-8px) rotateY(720deg) scale(1.04); }
-}
-@keyframes aiHyperLaunch {
-  0%   { transform: translateY(-8px) scale(1.04); }
-  20%  { transform: translateY(16px) scale(0.92); }
-  100% { transform: translateY(-120vh) scale(1.15); }
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
 }
 </style>
 
-<div id="ai-splash">
-  <div class="ai-grid"></div>
-  <div class="ai-stage">
-    <div class="ai-ring r1"></div>
-    <div class="ai-ring r2"></div>
-    <div class="ai-craft" id="ai-craft">
-      <svg width="96" height="120" viewBox="0 0 100 125">
-        <defs>
-          <linearGradient id="hull" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f8fafc"/>
-            <stop offset="100%" stop-color="#94a3b8"/>
-          </linearGradient>
-          <linearGradient id="plasma" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e0f2fe"/>
-            <stop offset="50%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="transparent"/>
-          </linearGradient>
-        </defs>
-        <g class="ai-plasma">
-          <path d="M40 88 L50 124 L60 88 Z" fill="url(#plasma)"/>
-          <path d="M45 88 L50 112 L55 88 Z" fill="#ffffff"/>
-        </g>
-        <path d="M32 68 L14 88 L34 83 Z" fill="#38bdf8"/>
-        <path d="M68 68 L86 88 L66 83 Z" fill="#38bdf8"/>
-        <path d="M50 8 C32 32 32 68 35 88 L65 88 C68 68 68 32 50 8 Z" fill="url(#hull)"/>
-        <path d="M50 8 C42 20 40 28 39 34 L61 34 C60 28 58 20 50 8 Z" fill="#0f172a"/>
-        <ellipse cx="50" cy="52" rx="8" ry="13" fill="#020617" stroke="#38bdf8" stroke-width="2"/>
-        <ellipse cx="48" cy="49" rx="2.5" ry="6" fill="#7dd3fc" opacity="0.8"/>
-        <line x1="50" y1="70" x2="50" y2="88" stroke="#0f172a" stroke-width="2.5"/>
-      </svg>
-    </div>
-  </div>
-  <div class="ai-hud">
-    <div class="ai-badge">ตะลุยแดนความรู้ ป.4</div>
-    <div class="ai-title" id="ai-status">กำลังเชื่อมต่อคลังความรู้ ป.4</div>
-    <div class="ai-track"><div class="ai-fill" id="ai-fill"></div></div>
-    <div class="ai-meta">
-      <span id="ai-sub">INITIALIZING NEURAL CORE</span>
-      <span id="ai-pct">0%</span>
-    </div>
+<div id="img-splash">
+  <div class="img-splash-bg"></div>
+  <div class="img-splash-hud">
+    <div class="img-splash-txt" id="img-status">กำลังเปิดคลังความรู้ ป.4... 0%</div>
+    <div class="img-track"><div class="img-fill" id="img-fill"></div></div>
   </div>
 </div>
 
@@ -924,42 +814,26 @@ document.head.appendChild(fontLink);
 
 (function() {
   let pct = 0;
-  const fill = document.getElementById('ai-fill');
-  const status = document.getElementById('ai-status');
-  const sub = document.getElementById('ai-sub');
-  const pctTxt = document.getElementById('ai-pct');
-  const craft = document.getElementById('ai-craft');
-  const splash = document.getElementById('ai-splash');
+  const fill = document.getElementById('img-fill');
+  const txt = document.getElementById('img-status');
+  const splash = document.getElementById('img-splash');
 
   const timer = setInterval(() => {
-    pct += 2;
+    pct += 3;
+    if (pct > 100) pct = 100;
     if (fill) fill.style.width = pct + '%';
-    if (pctTxt) pctTxt.innerText = pct + '%';
-    if (pct === 36) {
-      if (status) status.innerText = 'ประมวลผลชุดข้อสอบ น้องนับตังค์';
-      if (sub) sub.innerText = 'SYNCING DATA MODULES';
-    }
-    if (pct === 66) {
-      if (status) status.innerText = 'ปรับเสถียรภาพวงโคจร 3... 2... 1...';
-      if (sub) sub.innerText = 'GYRO STABILIZATION';
-      if (craft) craft.classList.add('gyro');
-    }
+    if (txt) txt.innerText = 'กำลังเปิดคลังความรู้ ป.4... ' + pct + '%';
     if (pct >= 100) {
       clearInterval(timer);
-      if (status) status.innerText = 'พร้อมเข้าสู่ระบบการเรียนรู้';
-      if (sub) sub.innerText = 'LAUNCH SEQUENCE COMPLETE';
-      if (craft) {
-        craft.classList.remove('gyro');
-        craft.classList.add('warp');
-      }
       setTimeout(() => {
         if (splash) splash.classList.add('hide');
-      }, 850);
+      }, 400);
     }
-  }, 95);
+  }, 90);
 })();
 </script>
-<!-- สิ้นสุดแอนิเมชัน AI Aerospace Launch 2570 -->
+<!-- สิ้นสุดหน้าจอโหลดแบบรูปภาพ -->
+
 <!-- เริ่มต้นธีม AI Space Academy 2570 (โทนสว่างสำหรับเด็ก ป.4) -->
 <style>
 :root {
