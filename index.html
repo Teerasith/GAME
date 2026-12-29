@@ -851,7 +851,7 @@
 
       requestAnimationFrame(updateLoader);
     }
-        const importedMath = (typeof quizData !== 'undefined' && quizData.math)
+        const importedMath = (typeof quizData !== 'undefined' && mathQuizzes)
       ? quizData.math.flatMap(stage => stage.questions.map(item => ({
           question: "[" + stage.title + "] " + item.q,
           options: item.c,
