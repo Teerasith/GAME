@@ -734,6 +734,146 @@
   </style>
 </head>
 <body>
+  <!-- เริ่มต้นแอนิเมชันจรวดทะยานฟ้า (แทนที่ Splash Screen เดิม) -->
+<style>
+#splashScreen {
+  display: none !important;
+}
+#rk-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at bottom, #1e3a8a 0%, #0f172a 70%, #020617 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#rk-splash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.rk-stars {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 20%, #fde047, transparent),
+    radial-gradient(3px 3px at 40% 70%, #38bdf8, transparent),
+    radial-gradient(2px 2px at 85% 65%, #fff, transparent),
+    radial-gradient(2px 2px at 15% 80%, #fde047, transparent);
+  background-size: 250px 250px;
+  animation: rkTwinkle 2s infinite alternate;
+}
+.rk-ship-box {
+  position: relative;
+  z-index: 2;
+  animation: rkShake 0.12s infinite alternate;
+}
+.rk-ship-box.launch {
+  animation: rkBlastOff 1s cubic-bezier(0.55, 0.05, 0.68, 0.19) forwards;
+}
+.rk-flame {
+  transform-origin: 50px 88px;
+  animation: rkFlame 0.15s infinite alternate;
+}
+.rk-smoke {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(255,255,255,0.85) 10%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(6px);
+  animation: rkSmoke 0.4s infinite alternate;
+}
+.rk-title {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 24px;
+  z-index: 2;
+  text-shadow: 0 2px 10px rgba(56, 189, 248, 0.8);
+}
+.rk-bar {
+  width: 240px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 99px;
+  margin-top: 12px;
+  overflow: hidden;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.rk-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #fde047, #f97316);
+  border-radius: 99px;
+  transition: width 0.1s linear;
+}
+@keyframes rkTwinkle { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes rkShake { from { transform: translate(-1.5px, 0); } to { transform: translate(1.5px, -1.5px); } }
+@keyframes rkFlame { from { transform: scaleY(0.85); } to { transform: scaleY(1.25); } }
+@keyframes rkSmoke { from { transform: translateX(-50%) scale(0.9); opacity: 0.6; } to { transform: translateX(-50%) scale(1.3); opacity: 1; } }
+@keyframes rkBlastOff {
+  0% { transform: translateY(0) scale(1); }
+  20% { transform: translateY(15px) scale(0.95); }
+  100% { transform: translateY(-120vh) scale(1.15); }
+}
+</style>
+
+<div id="rk-splash">
+  <div class="rk-stars"></div>
+  <div class="rk-ship-box" id="rk-ship">
+    <svg width="110" height="130" viewBox="0 0 100 120">
+      <g class="rk-flame">
+        <path d="M38 88 Q50 120 62 88 Z" fill="#f97316"/>
+        <path d="M43 88 Q50 110 57 88 Z" fill="#fde047"/>
+      </g>
+      <path d="M25 70 L10 90 L30 85 Z" fill="#ef4444"/>
+      <path d="M75 70 L90 90 L70 85 Z" fill="#ef4444"/>
+      <path d="M50 10 C25 35 28 75 32 88 L68 88 C72 75 75 35 50 10 Z" fill="#f8fafc"/>
+      <path d="M50 10 C38 22 35 30 34 35 L66 35 C65 30 62 22 50 10 Z" fill="#ef4444"/>
+      <circle cx="50" cy="54" r="13" fill="#0284c7" stroke="#cbd5e1" stroke-width="3"/>
+      <circle cx="46" cy="50" r="4" fill="#bae6fd"/>
+      <rect x="47" y="72" width="6" height="18" rx="3" fill="#ef4444"/>
+    </svg>
+    <div class="rk-smoke"></div>
+  </div>
+  <div class="rk-title" id="rk-text">🚀 เตรียมยานอวกาศ น้องนับตังค์...</div>
+  <div class="rk-bar"><div class="rk-fill" id="rk-fill"></div></div>
+</div>
+
+<script>
+(function() {
+  let pct = 0;
+  const fill = document.getElementById('rk-fill');
+  const txt = document.getElementById('rk-text');
+  const ship = document.getElementById('rk-ship');
+  const splash = document.getElementById('rk-splash');
+
+  const timer = setInterval(() => {
+    pct += 4;
+    if (fill) fill.style.width = pct + '%';
+    if (pct === 60 && txt) txt.innerText = '🔥 จุดระเบิดเครื่องยนต์ 3... 2... 1...';
+    if (pct >= 100) {
+      clearInterval(timer);
+      if (txt) txt.innerText = '✨ ทะยานสู่ด่านความรู้ ป.4!';
+      if (ship) ship.classList.add('launch');
+      setTimeout(() => {
+        if (splash) splash.classList.add('hide');
+      }, 850);
+    }
+  }, 85);
+})();
+</script>
+<!-- สิ้นสุดแอนิเมชันจรวดทะยานฟ้า -->
 
   <!-- หน้าจอโหลดเข้าแอป (Splash Screen 1% - 100% หน่วง 5 วินาที) -->
   <div id="splashScreen">
