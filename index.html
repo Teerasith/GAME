@@ -1558,5 +1558,40 @@ footer {
 
     init();
   </script>
+  <!-- เริ่มต้นปรับสีชื่อวิชาทั้ง 6 วิชาให้แตกต่างกัน -->
+<script>
+(function() {
+  const titleColors = {
+    'คณิตศาสตร์': '#ea580c',   // สีส้มสด
+    'วิทยาศาสตร์': '#0284c7',   // สีฟ้าสด
+    'ภาษาไทย': '#db2777',       // สีชมพูสด
+    'สังคมศึกษา': '#059669',    // สีเขียวมรกต
+    'ภาษาอังกฤษ': '#7c3aed',    // สีม่วงสด
+    'ประวัติศาสตร์': '#d97706'  // สีเหลืองอำพัน
+  };
+
+  function colorizeTitles() {
+    const cards = document.querySelectorAll('.subject-card, .card, [class*="card"]');
+    cards.forEach(card => {
+      if (card.dataset.coloredTitle) return;
+      const text = card.innerText || '';
+      for (const [subj, color] of Object.entries(titleColors)) {
+        if (text.includes(subj)) {
+          const heading = card.querySelector('h2, h3, .c-title, [class*="title"]');
+          if (heading) {
+            heading.style.setProperty('color', color, 'important');
+            card.dataset.coloredTitle = '1';
+          }
+          break;
+        }
+      }
+    });
+  }
+
+  setInterval(colorizeTitles, 400);
+  window.addEventListener('load', colorizeTitles);
+})();
+</script>
+<!-- สิ้นสุดปรับสีชื่อวิชาทั้ง 6 วิชา -->
 </body>
 </html>
