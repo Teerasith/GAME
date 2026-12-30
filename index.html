@@ -733,7 +733,7 @@
   </style>
 </head>
 <body>
-  <!-- เริ่มต้นหน้าจอโหลดแบบรูปภาพ (กึ่งกลางหน้าจอ + ขยายขนาดแถบ) -->
+  <!-- เริ่มต้นหน้าจอโหลดแบบเด็กวิ่งจากด้านหลังพร้อมแถบ % -->
 <style>
 #splashScreen { display: none !important; }
 #img-splash {
@@ -744,8 +744,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 20px;
+  justify-content: flex-start;
+  padding-top: 28px;
   overflow: hidden;
   transition: opacity 0.8s ease, visibility 0.8s ease;
 }
@@ -757,33 +757,35 @@
 .img-splash-bg {
   position: absolute;
   inset: 0;
-  background: url('splash.jpg') center/cover no-repeat;
-  animation: slowZoom 6.5s ease-out forwards;
+  background: url('splash.jpg') center 68%/cover no-repeat;
+  transform-origin: 50% 68%;
+  animation: runToward 5.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+             runBounce 0.42s ease-in-out infinite alternate;
 }
 .img-splash-hud {
   position: relative;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 20px 30px;
-  border-radius: 26px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px 26px;
+  border-radius: 24px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
   text-align: center;
   width: 90%;
   max-width: 380px;
-  border: 2px solid rgba(186, 230, 253, 0.9);
+  border: 2px solid #bae6fd;
 }
 .img-splash-txt {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #0369a1;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .img-track {
   width: 100%;
   height: 14px;
-  background: rgba(226, 232, 240, 0.85);
+  background: #e2e8f0;
   border-radius: 99px;
   overflow: hidden;
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -791,20 +793,24 @@
 .img-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  background: linear-gradient(90deg, #16a34a, #22c55e, #38bdf8);
   border-radius: 99px;
-  transition: width 0.15s linear;
+  transition: width 0.12s linear;
 }
-@keyframes slowZoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
+@keyframes runToward {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.42); }
+}
+@keyframes runBounce {
+  0%   { margin-top: 0px; }
+  100% { margin-top: -10px; }
 }
 </style>
 
 <div id="img-splash">
   <div class="img-splash-bg"></div>
   <div class="img-splash-hud">
-    <div class="img-splash-txt" id="img-status">กำลังเปิดคลังความรู้ ป.4... 0%</div>
+    <div class="img-splash-txt" id="img-status">🏃‍♂️ กำลังวิ่งเข้าสู่คลังความรู้ ป.4... 0%</div>
     <div class="img-track"><div class="img-fill" id="img-fill"></div></div>
   </div>
 </div>
@@ -825,17 +831,18 @@ document.head.appendChild(fontLink);
     pct += 2;
     if (pct > 100) pct = 100;
     if (fill) fill.style.width = pct + '%';
-    if (txt) txt.innerText = 'กำลังเปิดคลังความรู้ ป.4... ' + pct + '%';
+    if (txt) txt.innerText = '🏃‍♂️ กำลังวิ่งเข้าสู่คลังความรู้ ป.4... ' + pct + '%';
     if (pct >= 100) {
       clearInterval(timer);
+      if (txt) txt.innerText = '🎉 ถึงแล้ว! พร้อมลุยด่านความรู้ 100%';
       setTimeout(() => {
         if (splash) splash.classList.add('hide');
-      }, 600);
+      }, 650);
     }
   }, 110);
 })();
 </script>
-<!-- สิ้นสุดหน้าจอโหลดแบบรูปภาพ -->
+<!-- สิ้นสุดหน้าจอโหลดแบบเด็กวิ่ง -->
 
 <!-- เริ่มต้นธีม AI Space Academy 2570 (โทนสว่างสำหรับเด็ก ป.4) -->
 <style>
