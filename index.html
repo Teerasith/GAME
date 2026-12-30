@@ -733,14 +733,14 @@
   </style>
 </head>
 <body>
-  <!-- เริ่มต้นหน้าจอโหลดแบบเด็กวิ่งจากด้านหลังพร้อมแถบ % -->
+  <!-- เริ่มต้นแอนิเมชันเด็กก้าวขาวิ่งจริงจากระยะไกล -->
 <style>
 #splashScreen { display: none !important; }
-#img-splash {
+#run-splash {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: #0f172a;
+  background: url('splash.jpg') center/cover no-repeat;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -749,23 +749,15 @@
   overflow: hidden;
   transition: opacity 0.8s ease, visibility 0.8s ease;
 }
-#img-splash.hide {
+#run-splash.hide {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-.img-splash-bg {
-  position: absolute;
-  inset: 0;
-  background: url('splash.jpg') center 68%/cover no-repeat;
-  transform-origin: 50% 68%;
-  animation: runToward 5.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
-             runBounce 0.42s ease-in-out infinite alternate;
-}
-.img-splash-hud {
+.run-hud {
   position: relative;
-  z-index: 2;
-  background: rgba(255, 255, 255, 0.85);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   padding: 16px 26px;
@@ -776,42 +768,133 @@
   max-width: 380px;
   border: 2px solid #bae6fd;
 }
-.img-splash-txt {
+.run-txt {
   font-size: 1.1rem;
   font-weight: 700;
   color: #0369a1;
   margin-bottom: 10px;
 }
-.img-track {
+.run-track {
   width: 100%;
   height: 14px;
   background: #e2e8f0;
   border-radius: 99px;
   overflow: hidden;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
 }
-.img-fill {
+.run-fill {
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, #16a34a, #22c55e, #38bdf8);
   border-radius: 99px;
   transition: width 0.12s linear;
 }
-@keyframes runToward {
-  0%   { transform: scale(1); }
-  100% { transform: scale(1.42); }
+/* ตัวการ์ตูนเด็กวิ่งจากไกลเข้ามาใกล้ */
+.runner-wrap {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.18);
+  transform-origin: bottom center;
+  z-index: 5;
+  animation: approachPath 5.5s cubic-bezier(0.35, 0.05, 0.65, 0.95) forwards;
 }
-@keyframes runBounce {
-  0%   { margin-top: 0px; }
-  100% { margin-top: -10px; }
+.runner-body {
+  animation: stepBob 0.28s ease-in-out infinite alternate;
+}
+.leg-l { transform-origin: 43px 68px; animation: strideL 0.28s ease-in-out infinite alternate; }
+.leg-r { transform-origin: 57px 68px; animation: strideR 0.28s ease-in-out infinite alternate; }
+.arm-l { transform-origin: 34px 44px; animation: swingL 0.28s ease-in-out infinite alternate; }
+.arm-r { transform-origin: 66px 44px; animation: swingR 0.28s ease-in-out infinite alternate; }
+.run-shadow {
+  width: 60px;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  margin: -6px auto 0;
+  filter: blur(3px);
+  animation: shadowPulse 0.28s ease-in-out infinite alternate;
+}
+@keyframes approachPath {
+  0%   { bottom: 34%; transform: translateX(-50%) scale(0.16); opacity: 0.7; }
+  15%  { opacity: 1; }
+  100% { bottom: 6%;  transform: translateX(-50%) scale(1.25); opacity: 1; }
+}
+@keyframes stepBob {
+  0%   { transform: translateY(0px); }
+  100% { transform: translateY(-9px); }
+}
+@keyframes strideL {
+  0%   { transform: translateY(-10px) scaleY(0.82); }
+  100% { transform: translateY(2px) scaleY(1.05); }
+}
+@keyframes strideR {
+  0%   { transform: translateY(2px) scaleY(1.05); }
+  100% { transform: translateY(-10px) scaleY(0.82); }
+}
+@keyframes swingL {
+  0%   { transform: rotate(22deg); }
+  100% { transform: rotate(-22deg); }
+}
+@keyframes swingR {
+  0%   { transform: rotate(-22deg); }
+  100% { transform: rotate(22deg); }
+}
+@keyframes shadowPulse {
+  0%   { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(0.75); opacity: 0.2; }
 }
 </style>
 
-<div id="img-splash">
-  <div class="img-splash-bg"></div>
-  <div class="img-splash-hud">
-    <div class="img-splash-txt" id="img-status">🏃‍♂️ กำลังวิ่งเข้าสู่คลังความรู้ ป.4... 0%</div>
-    <div class="img-track"><div class="img-fill" id="img-fill"></div></div>
+<div id="run-splash">
+  <div class="run-hud">
+    <div class="run-txt" id="run-status">🏃‍♂️ กำลังวิ่งเข้าสู่คลังความรู้ ป.4... 0%</div>
+    <div class="run-track"><div class="run-fill" id="run-fill"></div></div>
+  </div>
+
+  <!-- ตัวการ์ตูนเด็กชายเสื้อกั๊กแดงก้าวขาวิ่ง -->
+  <div class="runner-wrap">
+    <div class="runner-body">
+      <svg width="150" height="175" viewBox="0 0 100 115">
+        <!-- ขาซ้ายและรองเท้า -->
+        <g class="leg-l">
+          <rect x="37" y="66" width="11" height="24" rx="5" fill="#1d4ed8"/>
+          <ellipse cx="42" cy="91" rx="8" ry="6" fill="#78350f"/>
+          <path d="M35 91 Q42 95 49 91" stroke="#fde047" stroke-width="2" fill="none"/>
+        </g>
+        <!-- ขาขวาและรองเท้า -->
+        <g class="leg-r">
+          <rect x="52" y="66" width="11" height="24" rx="5" fill="#2563eb"/>
+          <ellipse cx="58" cy="91" rx="8" ry="6" fill="#92400e"/>
+          <path d="M51 91 Q58 95 65 91" stroke="#fde047" stroke-width="2" fill="none"/>
+        </g>
+        <!-- แขนซ้าย -->
+        <g class="arm-l">
+          <rect x="24" y="42" width="10" height="22" rx="5" fill="#f59e0b"/>
+          <circle cx="29" cy="64" r="5" fill="#fed7aa"/>
+        </g>
+        <!-- แขนขวา -->
+        <g class="arm-r">
+          <rect x="66" y="42" width="10" height="22" rx="5" fill="#f59e0b"/>
+          <circle cx="71" cy="64" r="5" fill="#fed7aa"/>
+        </g>
+        <!-- ลำตัวและเสื้อกั๊กแดง -->
+        <rect x="34" y="40" width="32" height="30" rx="10" fill="#f59e0b"/>
+        <path d="M34 40 H45 V70 H34 Z" fill="#dc2626"/>
+        <path d="M55 40 H66 V70 H55 Z" fill="#dc2626"/>
+        <!-- ศีรษะและใบหน้า -->
+        <circle cx="50" cy="24" r="17" fill="#fed7aa"/>
+        <!-- ทรงผมสีน้ำตาล -->
+        <path d="M32 22 C32 8 68 8 68 22 C65 14 58 13 50 15 C42 13 35 14 32 22 Z" fill="#5c2d16"/>
+        <path d="M42 9 Q50 3 58 10" stroke="#5c2d16" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <!-- ดวงตาและรอยยิ้ม -->
+        <circle cx="44" cy="23" r="3.2" fill="#fff"/><circle cx="44.5" cy="23" r="1.8" fill="#1e293b"/>
+        <circle cx="56" cy="23" r="3.2" fill="#fff"/><circle cx="55.5" cy="23" r="1.8" fill="#1e293b"/>
+        <ellipse cx="39" cy="27" rx="2.5" ry="1.5" fill="#fb7185" opacity="0.6"/>
+        <ellipse cx="61" cy="27" rx="2.5" ry="1.5" fill="#fb7185" opacity="0.6"/>
+        <path d="M44 29 Q50 36 56 29 Z" fill="#ef4444"/>
+      </svg>
+    </div>
+    <div class="run-shadow"></div>
   </div>
 </div>
 
@@ -823,9 +906,9 @@ document.head.appendChild(fontLink);
 
 (function() {
   let pct = 0;
-  const fill = document.getElementById('img-fill');
-  const txt = document.getElementById('img-status');
-  const splash = document.getElementById('img-splash');
+  const fill = document.getElementById('run-fill');
+  const txt = document.getElementById('run-status');
+  const splash = document.getElementById('run-splash');
 
   const timer = setInterval(() => {
     pct += 2;
@@ -842,7 +925,7 @@ document.head.appendChild(fontLink);
   }, 110);
 })();
 </script>
-<!-- สิ้นสุดหน้าจอโหลดแบบเด็กวิ่ง -->
+<!-- สิ้นสุดแอนิเมชันเด็กก้าวขาวิ่งจริงจากระยะไกล -->
 
 <!-- เริ่มต้นธีม AI Space Academy 2570 (โทนสว่างสำหรับเด็ก ป.4) -->
 <style>
